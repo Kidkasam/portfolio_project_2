@@ -1,238 +1,367 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kidus Yonas | Full-Stack Developer</title>
-    <meta name="description" content="Personal portfolio of Kidus Yonas - Full-Stack Developer specializing in React and Django.">
+    <meta name="description" content="Personal portfolio of Kidus Yonas - Full-Stack Developer specializing in React, Django, and Laravel.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Top Scroll Progress Line -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Navigation -->
     <nav class="navbar">
-        <a href="#home" class="logo">Kidus<span class="accent-dot">.</span></a>
+        <a href="#home" class="logo">Kidus.</a>
         <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
+            <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#projects">Work</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="nav-controls">
-            <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-                <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            <button id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+                <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4"></line>
+                    <line x1="12" y1="20" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4" y2="12"></line>
+                    <line x1="20" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+                    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
                 </svg>
-                <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"></path>
+                <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
-            <button class="hamburger" aria-label="Open menu">
-                <span class="bar"></span>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section: Architectural Grid + Spotlight + Kinetic Reveal -->
     <header id="home" class="hero section">
-        <div class="hero-content">
-            <div class="status-badge">
-                <span class="pulse-dot"></span>
-                <span>Available for new projects &amp; roles</span>
-            </div>
-            <p class="greeting">Hi, I am</p>
-            <h1 class="name">Kidus Yonas</h1>
-            <p class="subtitle">Full-Stack Developer crafting scalable web platforms, high-conversion applications, and elegant digital experiences.</p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn primary-btn">View My Work</a>
-                <a href="kidus_CV.pdf" class="btn secondary-btn" download>Download CV</a>
-            </div>
-            <div class="hero-socials">
-                <a href="https://github.com/Kidkasam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                    </svg>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="mailto:kidus6135@gmail.com" aria-label="Email">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                    <span>kidus6135@gmail.com</span>
-                </a>
+        <div class="hero-grid-base" aria-hidden="true"></div>
+        <div class="hero-grid-glow" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-inner" id="hero-inner">
+            <div class="hero-main-grid">
+                <div class="hero-content">
+                    <p class="hero-kicker reveal-line">
+                        <span class="reveal-inner">KIDUS YONAS — FULL-STACK DEVELOPER</span>
+                    </p>
+
+                    <h1 class="hero-title" aria-label="Full-stack systems built with precision.">
+                        <span class="reveal-line"><span class="reveal-inner">Full-stack</span></span>
+                        <span class="reveal-line"><span class="reveal-inner">systems <span class="title-muted">built</span></span></span>
+                        <span class="reveal-line"><span class="reveal-inner"><span class="title-muted">with</span> precision.</span></span>
+                    </h1>
+
+                    <p class="subtitle reveal-fade">
+                        Web applications and APIs built with React, Django, Laravel, PostgreSQL, MySQL, Redis, and Docker.
+                    </p>
+
+                    <div class="hero-btns reveal-fade">
+                        <a href="#projects" class="btn primary-btn magnetic-btn">
+                            <span>View Work</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="kidus_CV.pdf" class="btn secondary-btn magnetic-btn" download>
+                            <span>Download CV</span>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="hero-socials reveal-fade">
+                        <a href="https://github.com/Kidkasam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <span>GitHub</span>
+                            <span class="arrow-diag">↗</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <span>LinkedIn</span>
+                            <span class="arrow-diag">↗</span>
+                        </a>
+                        <a href="mailto:kidus6135@gmail.com" aria-label="Email">
+                            <span>kidus6135@gmail.com</span>
+                            <span class="arrow-diag">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Stack Overview Panel -->
+                <aside class="hero-spec-panel reveal-fade" aria-label="Core capabilities">
+                    <div class="spec-tabs" role="tablist" aria-label="Core disciplines">
+                        <button class="spec-tab active" role="tab" aria-selected="true" data-spec="frontend">
+                            <span class="spec-num">01</span>
+                            <span class="spec-name">Frontend</span>
+                            <span class="spec-stack">React · JavaScript · Tailwind CSS</span>
+                        </button>
+                        <button class="spec-tab" role="tab" aria-selected="false" data-spec="backend">
+                            <span class="spec-num">02</span>
+                            <span class="spec-name">Backend</span>
+                            <span class="spec-stack">Django · Laravel · PHP · Python</span>
+                        </button>
+                        <button class="spec-tab" role="tab" aria-selected="false" data-spec="infra">
+                            <span class="spec-num">03</span>
+                            <span class="spec-name">Data &amp; Infra</span>
+                            <span class="spec-stack">PostgreSQL · MySQL · Redis · Docker</span>
+                        </button>
+                    </div>
+
+                    <div class="spec-readout">
+                        <p class="spec-detail" id="spec-detail">
+                            Component-driven interfaces with predictable state and fast rendering.
+                        </p>
+                        <div class="spec-footer">
+                            <a href="#projects" class="spec-jump">Projects →</a>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </header>
 
     <!-- About Section -->
     <section id="about" class="section about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <p>Hello! I'm a passionate full-stack developer dedicated to crafting modern, performant, and engaging digital applications.
-                    I specialize in architecting full-stack solutions with React, Django, and Laravel, transforming complex requirements into smooth, user-friendly experiences.</p>
-                <p>With a focus on clean architecture, scalable APIs, and responsive design, I build systems that are intuitive for users and maintainable for engineering teams.</p>
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <div class="header-split">
+                    <h2 class="section-title">About</h2>
+                    <p class="section-subtitle">Full-stack developer building scalable web systems from database schema to user interface.</p>
+                </div>
             </div>
 
-            <div class="skills-wrapper">
-                <h3 class="skills-category-title">Technical Expertise</h3>
-                <div class="skills-container">
-                    <div class="skills-group">
-                        <h4 class="skills-group-label">Frontend</h4>
-                        <div class="skills">
-                            <div class="skill-tag">React</div>
-                            <div class="skill-tag">JavaScript (ES6+)</div>
-                            <div class="skill-tag">Tailwind CSS</div>
-                            <div class="skill-tag">HTML5 &amp; CSS3</div>
-                        </div>
+            <!-- Bio + Meta Row -->
+            <div class="about-overview scroll-reveal">
+                <div class="about-statement">
+                    <p class="lead-text">
+                        I design and engineer web applications across React, Django, Laravel, and containerized infrastructure—turning complex workflows into fast, maintainable systems.
+                    </p>
+                </div>
+                <div class="about-meta">
+                    <div class="meta-row">
+                        <span class="mono-tag">Focus</span>
+                        <span class="meta-val">Full-Stack Web &amp; APIs</span>
                     </div>
-                    <div class="skills-group">
-                        <h4 class="skills-group-label">Backend &amp; APIs</h4>
-                        <div class="skills">
-                            <div class="skill-tag">Django</div>
-                            <div class="skill-tag">Laravel</div>
-                            <div class="skill-tag">Python</div>
-                            <div class="skill-tag">RESTful APIs</div>
-                        </div>
+                    <div class="meta-row">
+                        <span class="mono-tag">Based</span>
+                        <span class="meta-val">Ethiopia · Remote</span>
                     </div>
-                    <div class="skills-group">
-                        <h4 class="skills-group-label">Database &amp; Tools</h4>
-                        <div class="skills">
-                            <div class="skill-tag">PostgreSQL</div>
-                            <div class="skill-tag">Git &amp; GitHub</div>
-                        </div>
+                    <div class="meta-row">
+                        <span class="mono-tag">Resume</span>
+                        <a href="kidus_CV.pdf" class="meta-link" download>kidus_CV.pdf ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Column Architectural Discipline Grid -->
+            <div class="about-disciplines scroll-reveal">
+                <div class="discipline-cell" data-stack-group="frontend">
+                    <span class="mono-tag">01</span>
+                    <h3>Frontend</h3>
+                    <p>Component-driven interfaces, predictable state, and responsive layouts built with React and Tailwind CSS.</p>
+                </div>
+                <div class="discipline-cell" data-stack-group="backend">
+                    <span class="mono-tag">02</span>
+                    <h3>Backend &amp; APIs</h3>
+                    <p>Modular RESTful services, JWT authentication, and server architecture in Django, Laravel, PHP, and Python.</p>
+                </div>
+                <div class="discipline-cell" data-stack-group="infra">
+                    <span class="mono-tag">03</span>
+                    <h3>Data &amp; Infra</h3>
+                    <p>Relational schemas in PostgreSQL and MySQL, caching with Redis, and reproducible Docker environments.</p>
+                </div>
+            </div>
+
+            <!-- Hairline Stack Ledger -->
+            <div class="stack-ledger scroll-reveal" id="stack-ledger">
+                <div class="ledger-row" data-stack-group="frontend">
+                    <h4 class="ledger-label">Frontend</h4>
+                    <div class="skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">HTML5 &amp; CSS3</span>
+                    </div>
+                </div>
+                <div class="ledger-row" data-stack-group="backend">
+                    <h4 class="ledger-label">Backend</h4>
+                    <div class="skills">
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">RESTful APIs</span>
+                        <span class="skill-tag">JWT</span>
+                    </div>
+                </div>
+                <div class="ledger-row" data-stack-group="infra">
+                    <h4 class="ledger-label">Data &amp; Infra</h4>
+                    <div class="skills">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Redis</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Git &amp; GitHub</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section: Sticky Architectural Viewport + Interactive Index -->
     <section id="projects" class="section projects">
-        <div class="section-header">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">A selection of full-stack web applications and platforms I've built.</p>
-        </div>
-
-        <div class="project-grid">
-            <!-- Project 1: Hotel Reservation System -->
-            <div class="project-card" data-project="hotel-reservation">
-                <div class="project-img">
-                    <img src="hotel_reservation.png" alt="ADAR Hotel Reservation System Mockup">
-                    <div class="project-overlay">
-                        <span class="overlay-tag">Multi-Property System</span>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <div class="card-tags">
-                        <span class="card-tag">React</span>
-                        <span class="card-tag">Full-Stack</span>
-                        <span class="card-tag">Management</span>
-                    </div>
-                    <h3>Hotel Reservation System</h3>
-                    <p>A full-stack hotel reservation management system that allows multiple hotels to manage rooms, reservations, guests, payments, and daily operations from a single platform.</p>
-                    <div class="card-footer">
-                        <button class="btn secondary-btn open-modal">View Details</button>
-                        <div class="card-quick-links">
-                            <a href="https://adar-hotels.vercel.app/reservation" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
-                            <a href="https://github.com/eyyuf/hotel_reservation" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <div class="header-split">
+                    <h2 class="section-title">Work</h2>
+                    <p class="section-subtitle">Select an entry to preview or inspect details.</p>
                 </div>
             </div>
 
-            <!-- Project 2: EdgeForge -->
-            <div class="project-card" data-project="edgeforge">
-                <div class="project-img">
-                    <img src="Screenshot 2026-04-27 184549.png" alt="EdgeForge Platform Mockup">
-                    <div class="project-overlay">
-                        <span class="overlay-tag">Analytics &amp; Trading</span>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <div class="card-tags">
-                        <span class="card-tag">React</span>
-                        <span class="card-tag">Django</span>
-                        <span class="card-tag">Full-Stack</span>
-                    </div>
-                    <h3>EdgeForge</h3>
-                    <p>A full-stack trade journal platform built with React and Django designed for traders to track, analyze, and refine performance.</p>
-                    <div class="card-footer">
-                        <button class="btn secondary-btn open-modal">View Details</button>
-                        <div class="card-quick-links">
-                            <a href="https://edgeforge-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </a>
-                            <a href="https://github.com/Kidkasam/edgeforge" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                                </svg>
-                            </a>
+            <div class="projects-showcase">
+                <!-- Sticky Desktop Preview Viewport -->
+                <div class="project-stage scroll-reveal" aria-live="polite">
+                    <div class="stage-frame">
+                        <div class="stage-topbar">
+                            <span class="mono-tag" id="stage-index">01</span>
+                            <span class="mono-tag stage-cat" id="stage-category">Multi-Property System</span>
                         </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Project 3: Kfits -->
-            <div class="project-card" data-project="kfits">
-                <div class="project-img">
-                    <img src="Screenshot 2026-04-27 185310.png" alt="Kfits Fashion Store Mockup">
-                    <div class="project-overlay">
-                        <span class="overlay-tag">E-Commerce</span>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <div class="card-tags">
-                        <span class="card-tag">React</span>
-                        <span class="card-tag">Django</span>
-                        <span class="card-tag">E-Commerce</span>
-                    </div>
-                    <h3>Kfits</h3>
-                    <p>A premium menswear and sustainable fashion store developed using React and Django with high-converting shopping flows.</p>
-                    <div class="card-footer">
-                        <button class="btn secondary-btn open-modal">View Details</button>
-                        <div class="card-quick-links">
-                            <a href="https://github.com/Kidkasam/ecommerce" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                                </svg>
-                            </a>
+                        <div class="stage-image-wrap">
+                            <img id="stage-image" src="hotel_reservation.png" alt="Hotel Reservation System Preview">
+                        </div>
+
+                        <div class="stage-bottombar">
+                            <span class="stage-title" id="stage-title">Hotel Reservation System</span>
+                            <button class="stage-inspect-btn" id="stage-inspect-btn" type="button">Details ↗</button>
                         </div>
                     </div>
+                </div>
+
+                <!-- Interactive Hairline Project Index -->
+                <div class="project-list" id="project-list">
+                    <!-- Project 1 -->
+                    <article class="project-row active scroll-reveal" data-project="hotel-reservation" data-index="01" data-category="Multi-Property System" tabindex="0">
+                        <div class="project-row-mobile-img">
+                            <img src="hotel_reservation.png" alt="ADAR Hotel Reservation System Mockup">
+                        </div>
+                        <div class="project-row-top">
+                            <span class="mono-tag row-num">01</span>
+                            <span class="mono-tag row-cat">Multi-Property System</span>
+                        </div>
+                        <div class="project-row-main">
+                            <h3>Hotel Reservation System</h3>
+                            <p>Multi-hotel reservation platform for managing rooms, guests, bookings, payments, and daily operations.</p>
+                        </div>
+                        <div class="project-row-footer">
+                            <div class="card-tags">
+                                <span class="card-tag">React</span>
+                                <span class="card-tag">Full-Stack</span>
+                                <span class="card-tag">Tailwind CSS</span>
+                            </div>
+                            <div class="row-actions">
+                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <a href="https://adar-hotels.vercel.app/reservation" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo" aria-label="Hotel Reservation System Live Demo">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/eyyuf/hotel_reservation" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="Hotel Reservation System Source Code">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-row scroll-reveal" data-project="edgeforge" data-index="02" data-category="Analytics & Trading" tabindex="0">
+                        <div class="project-row-mobile-img">
+                            <img src="Screenshot 2026-04-27 184549.png" alt="EdgeForge Platform Mockup">
+                        </div>
+                        <div class="project-row-top">
+                            <span class="mono-tag row-num">02</span>
+                            <span class="mono-tag row-cat">Analytics &amp; Trading</span>
+                        </div>
+                        <div class="project-row-main">
+                            <h3>EdgeForge</h3>
+                            <p>Trade journal built with React and Django for tracking executions, auditing risk, and analyzing performance.</p>
+                        </div>
+                        <div class="project-row-footer">
+                            <div class="card-tags">
+                                <span class="card-tag">React</span>
+                                <span class="card-tag">Django</span>
+                                <span class="card-tag">PostgreSQL</span>
+                            </div>
+                            <div class="row-actions">
+                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <a href="https://edgeforge-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo" aria-label="EdgeForge Live Demo">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/Kidkasam/edgeforge" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="EdgeForge Source Code">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-row scroll-reveal" data-project="kfits" data-index="03" data-category="E-Commerce" tabindex="0">
+                        <div class="project-row-mobile-img">
+                            <img src="Screenshot 2026-04-27 185310.png" alt="Kfits Fashion Store Mockup">
+                        </div>
+                        <div class="project-row-top">
+                            <span class="mono-tag row-num">03</span>
+                            <span class="mono-tag row-cat">E-Commerce</span>
+                        </div>
+                        <div class="project-row-main">
+                            <h3>Kfits</h3>
+                            <p>Menswear and sustainable fashion storefront powered by React and Django with streamlined catalog and checkout flows.</p>
+                        </div>
+                        <div class="project-row-footer">
+                            <div class="card-tags">
+                                <span class="card-tag">React</span>
+                                <span class="card-tag">Django</span>
+                                <span class="card-tag">E-Commerce</span>
+                            </div>
+                            <div class="row-actions">
+                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <a href="https://github.com/Kidkasam/ecommerce" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="Kfits Source Code">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -240,37 +369,43 @@
 
     <!-- Contact Section -->
     <section id="contact" class="section contact">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-card">
-            <p>I'm always open to discussing new opportunities, projects, or collaborations. Send a message and let's create something extraordinary together.</p>
-            
-            <form id="contact-form" class="contact-form">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="message">Your Message</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Hi Kidus, I'd like to talk about..." required></textarea>
-                </div>
-                <button type="submit" class="btn primary-btn btn-large" id="submit-btn">Send Message</button>
-            </form>
+        <div class="container">
+            <div class="contact-layout scroll-reveal">
+                <div class="contact-intro">
+                    <h2 class="section-title">Contact</h2>
+                    <p>Open to engineering roles, freelance builds, and collaborations.</p>
 
-            <div class="contact-direct">
-                <p>Or reach out directly</p>
-                <div class="contact-methods">
-                    <a href="mailto:kidus6135@gmail.com" class="email-link">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                        kidus6135@gmail.com
-                    </a>
+                    <div class="contact-direct">
+                        <div class="email-row">
+                            <a href="mailto:kidus6135@gmail.com" class="email-link">
+                                <span>kidus6135@gmail.com</span>
+                                <span class="arrow-diag">↗</span>
+                            </a>
+                            <button type="button" id="copy-email-btn" class="copy-btn" aria-label="Copy email address">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <form id="contact-form" class="contact-form">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-honeypot" aria-hidden="true">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Dawit Bekele" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="dawit@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or role..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn primary-btn btn-large" id="submit-btn">Send Message</button>
+                        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </div>
@@ -285,15 +420,14 @@
                     <img id="modal-image" src="" alt="Project Preview">
                 </div>
                 <div class="modal-info">
+                    <span class="mono-tag modal-eyebrow" id="modal-eyebrow">01</span>
                     <h2 id="modal-title">Project Title</h2>
-                    <div id="modal-tags" class="modal-tags">
-                        <!-- Tags injected dynamically -->
-                    </div>
+                    <div id="modal-tags" class="modal-tags"></div>
                     <p id="modal-description">Project description goes here.</p>
                     <div class="modal-actions">
                         <a href="#" id="modal-live-link" target="_blank" rel="noopener noreferrer" class="btn primary-btn">
                             <span>Live Demo</span>
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                 <polyline points="15 3 21 3 21 9"></polyline>
                                 <line x1="10" y1="14" x2="21" y2="3"></line>
@@ -301,7 +435,7 @@
                         </a>
                         <a href="#" id="modal-repo-link" target="_blank" rel="noopener noreferrer" class="btn secondary-btn">
                             <span>Source Code</span>
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                             </svg>
                         </a>
@@ -316,26 +450,27 @@
 
     <!-- Footer -->
     <footer class="formal-footer">
-        <div class="footer-content">
+        <div class="container footer-inner">
             <div class="footer-brand">
                 <span class="footer-logo">Kidus.</span>
-                <p>Full-Stack Developer crafting reliable web solutions.</p>
+                <p>Full-Stack Developer</p>
             </div>
             <div class="footer-links">
-                <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/Kidkasam" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="mailto:kidus6135@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/Kidkasam" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="mailto:kidus6135@gmail.com">Email ↗</a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Kidus Yonas. All rights reserved.</p>
+        <div class="container footer-bottom">
+            <p class="mono-tag">&copy; 2026 Kidus Yonas</p>
         </div>
     </footer>
 
     <!-- Back to Top Button -->
     <button id="scrollTopBtn" title="Back to top" aria-label="Scroll to top">
-        <svg viewBox="0 0 24 24" width="20" height="20">
-            <path fill="currentColor" d="M12 4l-8 8h5v8h6v-8h5z" />
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
         </svg>
     </button>
 
