@@ -17,7 +17,7 @@
     --accent: #ffffff;
     --accent-inverse: #060607;
     --accent-emerald: #4ade80;
-    --nav-bg: rgba(6, 6, 7, 0.78);
+    --nav-bg: rgba(6, 6, 7, 0.94);
     --radius-xs: 2px;
     --radius-sm: 4px;
     --radius-full: 9999px;
@@ -43,7 +43,7 @@
     --accent: #09090b;
     --accent-inverse: #f6f6f4;
     --accent-emerald: #16a34a;
-    --nav-bg: rgba(246, 246, 244, 0.82);
+    --nav-bg: rgba(246, 246, 244, 0.94);
 }
 
 /* ==========================================================================
@@ -187,11 +187,9 @@ h1, h2, h3, h4 {
     justify-content: space-between;
     align-items: center;
     background: var(--nav-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-color);
     z-index: 1000;
-    transition: var(--transition);
+    transition: padding 0.28s var(--ease-expo), border-color 0.28s var(--ease-expo), background-color 0.35s ease;
 }
 
 @media (min-width: 1024px) {
@@ -381,11 +379,24 @@ h1, h2, h3, h4 {
     min-height: 100vh;
     display: flex;
     align-items: stretch;
-    padding-top: 6rem;
+    padding-top: 5.5rem;
     padding-bottom: 3rem;
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 1;
     overflow: hidden;
+    background-color: var(--bg-color);
     border-bottom: 1px solid var(--border-color);
+}
+
+#robot-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 3;
+    pointer-events: none;
+    display: block;
 }
 
 .hero-grid-base,
@@ -404,14 +415,11 @@ h1, h2, h3, h4 {
 }
 
 .hero-grid-glow {
-    background-image:
-        radial-gradient(420px circle at var(--mx, 50%) var(--my, 35%), var(--spot-glow), transparent 70%),
-        linear-gradient(to right, var(--grid-line-glow) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line-glow) 1px, transparent 1px);
-    background-size: 100% 100%, 64px 64px, 64px 64px;
-    -webkit-mask-image: radial-gradient(340px circle at var(--mx, 50%) var(--my, 35%), #000 0%, transparent 72%);
-    mask-image: radial-gradient(340px circle at var(--mx, 50%) var(--my, 35%), #000 0%, transparent 72%);
-    transition: opacity 0.4s ease;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.055), transparent 72%);
+}
+
+[data-theme="light"] .hero-grid-glow {
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(9, 9, 11, 0.05), transparent 72%);
 }
 
 .hero-vignette {
@@ -420,29 +428,35 @@ h1, h2, h3, h4 {
 
 .hero-inner {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    pointer-events: none;
     will-change: transform, opacity;
+}
+
+.hero-content a,
+.hero-content button {
+    pointer-events: auto;
 }
 
 /* Main Split Grid */
 .hero-main-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: end;
+    gap: 2rem;
+    align-items: center;
     margin: auto 0;
 }
 
 @media (min-width: 980px) {
     .hero-main-grid {
-        grid-template-columns: 1.25fr 0.85fr;
-        gap: 4rem;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
     }
 }
 
@@ -511,8 +525,30 @@ h1, h2, h3, h4 {
     animation-delay: 0.6s;
 }
 
-.hero-spec-panel.reveal-fade {
-    animation-delay: 0.48s;
+/* 3D Robot Stage Space */
+.hero-robot-stage {
+    min-height: clamp(240px, 34vh, 320px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    pointer-events: none;
+}
+
+@media (min-width: 980px) {
+    .hero-robot-stage {
+        min-height: clamp(340px, 54vh, 500px);
+    }
+}
+
+.robot-loader {
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+.robot-loader.is-loaded {
+    opacity: 0;
+    visibility: hidden;
 }
 
 @keyframes maskReveal {
@@ -576,131 +612,6 @@ h1, h2, h3, h4 {
     transform: translate(2px, -2px);
 }
 
-/* Interactive System Overview Panel */
-.hero-spec-panel {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-xs);
-    display: flex;
-    flex-direction: column;
-}
-
-.spec-panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.85rem 1.2rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.spec-tabs {
-    display: flex;
-    flex-direction: column;
-}
-
-.spec-tab {
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--border-color);
-    padding: 1rem 1.2rem;
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 0.75rem;
-    row-gap: 0.2rem;
-    cursor: pointer;
-    color: var(--text-secondary);
-    transition: background-color 0.2s ease, color 0.2s ease;
-    position: relative;
-}
-
-.spec-tab::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--text-primary);
-    transform: scaleY(0);
-    transition: transform 0.25s var(--ease-expo);
-}
-
-.spec-tab:hover {
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-}
-
-.spec-tab.active {
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-}
-
-.spec-tab.active::before {
-    transform: scaleY(1);
-}
-
-.spec-num {
-    grid-row: 1 / 3;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    align-self: center;
-}
-
-.spec-tab.active .spec-num {
-    color: var(--text-primary);
-}
-
-.spec-name {
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-}
-
-.spec-stack {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-}
-
-.spec-readout {
-    padding: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.spec-detail {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    min-height: 3.1em;
-    transition: opacity 0.2s ease;
-}
-
-.spec-footer {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border-color);
-}
-
-.spec-jump {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-primary);
-    letter-spacing: 0.04em;
-    transition: transform 0.2s ease;
-}
-
-.spec-jump:hover {
-    transform: translateX(3px);
-}
-
 /* ==========================================================================
    Scroll Reveal Utility
    ========================================================================== */
@@ -716,11 +627,102 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   About Section
+   About Section & Realistic Mechanical Shutter
    ========================================================================== */
 .about {
+    --shutter-open: 0;
+    position: relative;
+    z-index: 5;
     background-color: var(--bg-secondary);
+    padding-top: 7.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
     border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 -24px 55px rgba(0, 0, 0, 0.88);
+}
+
+[data-theme="light"] .about {
+    border-top-color: rgba(9, 9, 11, 0.28);
+    box-shadow: 0 -20px 45px rgba(9, 9, 11, 0.14);
+}
+
+.shutter-rail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(180deg, #18181d 0%, #0e0e12 72%, var(--bg-secondary) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+[data-theme="light"] .shutter-rail {
+    background: linear-gradient(180deg, #d7d7d0 0%, #e4e4de 72%, var(--bg-secondary) 100%);
+    border-bottom-color: rgba(9, 9, 11, 0.12);
+}
+
+.shutter-slats {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.045) 0px,
+        rgba(255, 255, 255, 0.045) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    opacity: 0.6;
+}
+
+[data-theme="light"] .shutter-slats {
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.06) 0px,
+        rgba(9, 9, 11, 0.06) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+.shutter-seam {
+    width: 140px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.24);
+    position: relative;
+    z-index: 2;
+}
+
+[data-theme="light"] .shutter-seam {
+    background: rgba(9, 9, 11, 0.28);
+}
+
+.shutter-latch {
+    width: 24px;
+    height: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: #060607;
+    position: relative;
+    z-index: 2;
+    will-change: transform;
+}
+
+[data-theme="light"] .shutter-latch {
+    border-color: rgba(9, 9, 11, 0.38);
+    background: #f6f6f4;
+}
+
+.latch-left {
+    margin-right: 12px;
+    transform: translateX(calc(var(--shutter-open) * -42px));
+}
+
+.latch-right {
+    margin-left: 12px;
+    transform: translateX(calc(var(--shutter-open) * 42px));
 }
 
 .about-overview {
@@ -889,6 +891,9 @@ h1, h2, h3, h4 {
    Projects Section: Sticky Architectural Viewport + Interactive Index
    ========================================================================== */
 .projects {
+    position: relative;
+    z-index: 5;
+    background-color: var(--bg-color);
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -1135,6 +1140,8 @@ h1, h2, h3, h4 {
    Contact Section
    ========================================================================== */
 .contact {
+    position: relative;
+    z-index: 5;
     background-color: var(--bg-secondary);
 }
 
@@ -1418,6 +1425,32 @@ h1, h2, h3, h4 {
     line-height: 1.65;
 }
 
+.modal-specs {
+    border-top: 1px solid var(--border-color);
+}
+
+.modal-spec-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border-color);
+    align-items: baseline;
+}
+
+.modal-spec-val {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+    line-height: 1.45;
+}
+
+@media (max-width: 540px) {
+    .modal-spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
 .modal-actions {
     display: flex;
     gap: 0.75rem;
@@ -1466,6 +1499,8 @@ h1, h2, h3, h4 {
    Footer
    ========================================================================== */
 .formal-footer {
+    position: relative;
+    z-index: 5;
     padding: 3.5rem 6% 2rem;
     border-top: 1px solid var(--border-color);
     background: var(--bg-color);

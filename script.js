@@ -24,38 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 2. Hero Cursor Grid Spotlight & Magnetic Micro-Pull
+    // 2. Magnetic Micro-Pull Buttons
     // ----------------------------------------------------------------------
     const hero = document.querySelector('.hero');
-    if (hero && !prefersReducedMotion) {
-        let targetX = hero.clientWidth * 0.5;
-        let targetY = hero.clientHeight * 0.35;
-        let currentX = targetX;
-        let currentY = targetY;
-        let rafId = null;
-
-        const updateSpotlight = () => {
-            currentX += (targetX - currentX) * 0.16;
-            currentY += (targetY - currentY) * 0.16;
-            hero.style.setProperty('--mx', `${currentX}px`);
-            hero.style.setProperty('--my', `${currentY}px`);
-
-            if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
-                rafId = requestAnimationFrame(updateSpotlight);
-            } else {
-                rafId = null;
-            }
-        };
-
-        hero.addEventListener('pointermove', (e) => {
-            const rect = hero.getBoundingClientRect();
-            targetX = e.clientX - rect.left;
-            targetY = e.clientY - rect.top;
-            if (!rafId) {
-                rafId = requestAnimationFrame(updateSpotlight);
-            }
-        });
-    }
 
     // Subtle magnetic button pull
     if (!prefersReducedMotion) {
@@ -74,72 +45,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 3. Interactive Hero Stack Overview Tabs
+    // 3. Scroll Progress, Sticky Shutter Spy & Back-to-Top (Zero Layout Reads)
     // ----------------------------------------------------------------------
-    const specContent = {
-        frontend: {
-            detail: 'Component-driven interfaces with predictable state and fast rendering.'
-        },
-        backend: {
-            detail: 'RESTful APIs, JWT authentication, and server architecture with Django, Laravel, PHP, and Python.'
-        },
-        infra: {
-            detail: 'Relational modeling in PostgreSQL and MySQL, caching with Redis, and Dockerized environments.'
-        }
-    };
-
-    const specTabs = document.querySelectorAll('.spec-tab');
-    const specDetail = document.querySelector('#spec-detail');
-
-    specTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const key = tab.getAttribute('data-spec');
-            const info = specContent[key];
-            if (!info) return;
-
-            specTabs.forEach(t => {
-                t.classList.remove('active');
-                t.setAttribute('aria-selected', 'false');
-            });
-            tab.classList.add('active');
-            tab.setAttribute('aria-selected', 'true');
-
-            if (specDetail) {
-                specDetail.style.opacity = '0';
-                setTimeout(() => {
-                    specDetail.textContent = info.detail;
-                    specDetail.style.opacity = '1';
-                }, 110);
-            }
-        });
-    });
-
-    // ----------------------------------------------------------------------
-    // 5. Scroll Progress, Hero Unfold, Spy & Back-to-Top
-    // ----------------------------------------------------------------------
-    const sections = document.querySelectorAll('section, header');
+    const aboutSection = document.querySelector('#about');
+    const contentSections = Array.from(document.querySelectorAll('section[id]'));
     const navItems = document.querySelectorAll('.nav-links li a');
     const nav = document.querySelector('.navbar');
     const scrollTopBtn = document.querySelector('#scrollTopBtn');
     const scrollProgress = document.querySelector('#scroll-progress');
     const heroInner = document.querySelector('#hero-inner');
 
+    let cachedDocHeight = 1;
+    let cachedHeroHeight = window.innerHeight || 1;
+    let sectionOffsets = [];
+    let lastActiveNavId = '';
+    let heroWasHidden = false;
+
+    const measureScrollMetrics = () => {
+        cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        cachedHeroHeight = hero ? (hero.offsetHeight || window.innerHeight || 1) : (window.innerHeight || 1);
+        sectionOffsets = contentSections.map((sec) => ({
+            id: sec.getAttribute('id'),
+            top: sec.getBoundingClientRect().top + window.scrollY
+        }));
+    };
+
+    measureScrollMetrics();
+    window.addEventListener('resize', measureScrollMetrics);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measureScrollMetrics);
+    }
+
     const handleScroll = () => {
         const scrollPosition = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-        if (scrollProgress && docHeight > 0) {
-            const pct = Math.min(1, Math.max(0, scrollPosition / docHeight));
+        if (scrollProgress) {
+            const pct = Math.min(1, Math.max(0, scrollPosition / cachedDocHeight));
             scrollProgress.style.transform = `scaleX(${pct})`;
         }
 
-        if (hero && heroInner && !prefersReducedMotion) {
-            const heroHeight = hero.offsetHeight || 1;
-            const ratio = Math.min(1, Math.max(0, scrollPosition / heroHeight));
-            const scale = 1 - ratio * 0.035;
-            const opacity = 1 - ratio * 0.65;
-            heroInner.style.transform = `scale(${scale.toFixed(4)})`;
-            heroInner.style.opacity = opacity.toFixed(3);
+        if (heroInner && !prefersReducedMotion) {
+            const ratio = Math.min(1, Math.max(0, scrollPosition / cachedHeroHeight));
+            if (ratio < 1 || !heroWasHidden) {
+                const scale = 1 - ratio * 0.03;
+                const opacity = 1 - ratio * 0.5;
+                heroInner.style.transform = `scale(${scale.toFixed(4)})`;
+                heroInner.style.opacity = opacity.toFixed(3);
+                heroWasHidden = ratio >= 1;
+            }
         }
 
         if (nav) {
@@ -150,21 +103,22 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollTopBtn.classList.toggle('show', scrollPosition > 350);
         }
 
-        let currentSectionId = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 130;
-            const sectionHeight = section.offsetHeight;
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                currentSectionId = section.getAttribute('id');
+        let currentSectionId = 'home';
+        const aboutOffset = sectionOffsets.length ? sectionOffsets[0].top : cachedHeroHeight;
+        if (scrollPosition >= aboutOffset - 160) {
+            for (let i = 0; i < sectionOffsets.length; i++) {
+                if (scrollPosition >= sectionOffsets[i].top - 180) {
+                    currentSectionId = sectionOffsets[i].id;
+                }
             }
-        });
+        }
 
-        navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href') === `#${currentSectionId}`) {
-                item.classList.add('active');
-            }
-        });
+        if (currentSectionId !== lastActiveNavId) {
+            lastActiveNavId = currentSectionId;
+            navItems.forEach(item => {
+                item.classList.toggle('active', item.getAttribute('href') === `#${currentSectionId}`);
+            });
+        }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -175,6 +129,15 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
+    // Ensure sticky #home anchor links always scroll cleanly back to top
+    document.querySelectorAll('a[href="#home"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.replaceState(null, '', '#home');
+        });
+    });
 
     // ----------------------------------------------------------------------
     // 6. Scroll Reveal Observer
@@ -217,33 +180,63 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. Project Data, Sticky Viewport Sync & Modal Logic
     // ----------------------------------------------------------------------
     const projectData = {
-        'hotel-reservation': {
+        'maed': {
             index: '01',
+            category: 'LOCAL DISCOVERY & GEO',
+            title: "Ma'ed — Local Discovery",
+            image: 'maed_discovery.jpg',
+            tags: ['Laravel 12', 'PHP', 'React 18', 'PostGIS', 'Redis', 'Docker'],
+            description: "A full-stack Ethiopian dining and local business discovery platform (Ma'ed / ማዕድ) for finding restaurants, cafés, bakeries, and local spots with GPS proximity search, Mapbox maps, deals, and owner verification.",
+            specs: [
+                { label: 'Role', value: 'Full-Stack Engineer' },
+                { label: 'System', value: 'Modular Laravel API (Discovery, Identity, Place, Review, Social) + Playwright scraper pipeline' },
+                { label: 'Stack', value: 'React 18 · Tailwind → Laravel 12 (PHP) → PostgreSQL/PostGIS · Redis · Docker' }
+            ],
+            live: 'https://maed-plum.vercel.app/',
+            repo: 'https://github.com/eyyuf/local_BIZ_discovery'
+        },
+        'hotel-reservation': {
+            index: '02',
             category: 'MULTI-PROPERTY SYSTEM',
             title: 'Hotel Reservation System',
             image: 'hotel_reservation.png',
             tags: ['React', 'Full-Stack', 'Multi-Hotel Management', 'Tailwind CSS'],
             description: 'A comprehensive full-stack hotel reservation management system (ADAR Hotels) that allows multiple hotels to seamlessly manage room inventories, guest reservations, booking calendars, pricing, and daily hotel operations from a single centralized web platform.',
+            specs: [
+                { label: 'Role', value: 'Full-Stack Developer' },
+                { label: 'System', value: 'Multi-property room inventory, booking calendar, and operations dashboard' },
+                { label: 'Stack', value: 'React frontend with REST API reservation workflows' }
+            ],
             live: 'https://adar-hotels.vercel.app/reservation',
             repo: 'https://github.com/eyyuf/hotel_reservation'
         },
         'edgeforge': {
-            index: '02',
+            index: '03',
             category: 'ANALYTICS & TRADING',
             title: 'EdgeForge',
             image: 'Screenshot 2026-04-27 184549.png',
             tags: ['React', 'Django', 'PostgreSQL', 'Analytics'],
             description: 'A full-stack trade journal platform built with React and Django. Designed for active financial traders to track, analyze, and refine trading performance with deep analytical insights into execution patterns and risk management.',
+            specs: [
+                { label: 'Role', value: 'Sole Full-Stack Engineer' },
+                { label: 'System', value: 'Execution logging, risk/reward metrics, and performance analytics' },
+                { label: 'Stack', value: 'React → Django REST API → PostgreSQL' }
+            ],
             live: 'https://edgeforge-nu.vercel.app/',
             repo: 'https://github.com/Kidkasam/edgeforge'
         },
         'kfits': {
-            index: '03',
+            index: '04',
             category: 'E-COMMERCE',
             title: 'Kfits',
             image: 'Screenshot 2026-04-27 185310.png',
             tags: ['React', 'Django', 'E-Commerce', 'Responsive'],
             description: 'A premium menswear and sustainable fashion store developed using React and Django. Delivers a modern, fast, and high-converting shopping experience with seamless product catalog exploration and checkout flow.',
+            specs: [
+                { label: 'Role', value: 'Full-Stack Developer' },
+                { label: 'System', value: 'Product catalog filtering, cart state, and order checkout flow' },
+                { label: 'Stack', value: 'React storefront → Django backend API' }
+            ],
             live: '#',
             repo: 'https://github.com/Kidkasam/ecommerce'
         }
@@ -257,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const stageTitle = document.querySelector('#stage-title');
     const stageInspectBtn = document.querySelector('#stage-inspect-btn');
 
-    let activeProjectId = 'hotel-reservation';
+    let activeProjectId = 'maed';
 
     const setActiveProject = (projectId) => {
         const data = projectData[projectId];
@@ -296,12 +289,33 @@ document.addEventListener('DOMContentLoaded', () => {
         const liveBtn = document.querySelector('#modal-live-link');
         const repoBtn = document.querySelector('#modal-repo-link');
         const tagsContainer = document.querySelector('#modal-tags');
+        const specsContainer = document.querySelector('#modal-specs');
 
         if (modalEyebrow) modalEyebrow.textContent = `${data.index} — ${data.category}`;
         modalTitle.textContent = data.title;
         modalImg.src = data.image;
         modalImg.alt = `${data.title} Mockup`;
         modalDesc.textContent = data.description;
+
+        if (specsContainer) {
+            specsContainer.innerHTML = '';
+            (data.specs || []).forEach(spec => {
+                const row = document.createElement('div');
+                row.className = 'modal-spec-row';
+
+                const label = document.createElement('span');
+                label.className = 'mono-tag';
+                label.textContent = spec.label;
+
+                const val = document.createElement('span');
+                val.className = 'modal-spec-val';
+                val.textContent = spec.value;
+
+                row.appendChild(label);
+                row.appendChild(val);
+                specsContainer.appendChild(row);
+            });
+        }
 
         if (data.live && data.live !== '#') {
             liveBtn.style.display = 'inline-flex';

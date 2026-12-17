@@ -5,16 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kidus Yonas | Full-Stack Developer</title>
-    <meta name="description" content="Personal portfolio of Kidus Yonas - Full-Stack Developer specializing in React, Django, and Laravel.">
+    <meta name="description" content="Personal portfolio of Kidus Yonas - Full-Stack Developer specializing in React, Django, Laravel, PostgreSQL, MySQL, Redis, and Docker.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kidus Yonas | Full-Stack Developer">
+    <meta property="og:description" content="Full-stack systems built with React, Django, Laravel, PostgreSQL, MySQL, Redis, and Docker.">
+    <meta property="og:image" content="hotel_reservation.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23060607'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f4f5' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='32'%3EK.%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
 </head>
 
 <body>
     <!-- Top Scroll Progress Line -->
     <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Fixed 3D Robot Viewport Overlay -->
+    <canvas id="robot-canvas" aria-hidden="true"></canvas>
 
     <!-- Navigation -->
     <nav class="navbar">
@@ -49,7 +65,7 @@
         </div>
     </nav>
 
-    <!-- Hero Section: Architectural Grid + Spotlight + Kinetic Reveal -->
+    <!-- Hero Section: Architectural Grid + Spotlight + 3D Optic Robot -->
     <header id="home" class="hero section">
         <div class="hero-grid-base" aria-hidden="true"></div>
         <div class="hero-grid-glow" aria-hidden="true"></div>
@@ -106,41 +122,24 @@
                     </div>
                 </div>
 
-                <!-- Interactive Stack Overview Panel -->
-                <aside class="hero-spec-panel reveal-fade" aria-label="Core capabilities">
-                    <div class="spec-tabs" role="tablist" aria-label="Core disciplines">
-                        <button class="spec-tab active" role="tab" aria-selected="true" data-spec="frontend">
-                            <span class="spec-num">01</span>
-                            <span class="spec-name">Frontend</span>
-                            <span class="spec-stack">React · JavaScript · Tailwind CSS</span>
-                        </button>
-                        <button class="spec-tab" role="tab" aria-selected="false" data-spec="backend">
-                            <span class="spec-num">02</span>
-                            <span class="spec-name">Backend</span>
-                            <span class="spec-stack">Django · Laravel · PHP · Python</span>
-                        </button>
-                        <button class="spec-tab" role="tab" aria-selected="false" data-spec="infra">
-                            <span class="spec-num">03</span>
-                            <span class="spec-name">Data &amp; Infra</span>
-                            <span class="spec-stack">PostgreSQL · MySQL · Redis · Docker</span>
-                        </button>
-                    </div>
-
-                    <div class="spec-readout">
-                        <p class="spec-detail" id="spec-detail">
-                            Component-driven interfaces with predictable state and fast rendering.
-                        </p>
-                        <div class="spec-footer">
-                            <a href="#projects" class="spec-jump">Projects →</a>
-                        </div>
-                    </div>
-                </aside>
+                <!-- 3D Robot Stage Space -->
+                <div class="hero-robot-stage" id="hero-robot-stage" aria-hidden="true">
+                    <span class="mono-tag robot-loader" id="robot-loader">Loading 3D...</span>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- About Section -->
+    <!-- About Section (Mechanical Shutter + Stack Inspector) -->
     <section id="about" class="section about">
+        <!-- Realistic Mechanical Shutter Edge -->
+        <div class="shutter-rail" id="shutter-rail" aria-hidden="true">
+            <div class="shutter-slats"></div>
+            <div class="shutter-latch latch-left"></div>
+            <div class="shutter-seam"></div>
+            <div class="shutter-latch latch-right"></div>
+        </div>
+
         <div class="container">
             <div class="section-header scroll-reveal">
                 <div class="header-split">
@@ -243,15 +242,15 @@
                     <div class="stage-frame">
                         <div class="stage-topbar">
                             <span class="mono-tag" id="stage-index">01</span>
-                            <span class="mono-tag stage-cat" id="stage-category">Multi-Property System</span>
+                            <span class="mono-tag stage-cat" id="stage-category">Local Discovery &amp; Geo</span>
                         </div>
 
                         <div class="stage-image-wrap">
-                            <img id="stage-image" src="hotel_reservation.png" alt="Hotel Reservation System Preview">
+                            <img id="stage-image" src="maed_discovery.jpg" alt="Ma'ed Local Discovery Platform Preview">
                         </div>
 
                         <div class="stage-bottombar">
-                            <span class="stage-title" id="stage-title">Hotel Reservation System</span>
+                            <span class="stage-title" id="stage-title">Ma'ed — Local Discovery</span>
                             <button class="stage-inspect-btn" id="stage-inspect-btn" type="button">Details ↗</button>
                         </div>
                     </div>
@@ -259,13 +258,52 @@
 
                 <!-- Interactive Hairline Project Index -->
                 <div class="project-list" id="project-list">
-                    <!-- Project 1 -->
-                    <article class="project-row active scroll-reveal" data-project="hotel-reservation" data-index="01" data-category="Multi-Property System" tabindex="0">
+                    <!-- Project 1: Ma'ed -->
+                    <article class="project-row active scroll-reveal" data-project="maed" data-index="01" data-category="Local Discovery & Geo" tabindex="0">
+                        <div class="project-row-mobile-img">
+                            <img src="maed_discovery.jpg" alt="Ma'ed Local Discovery Platform Mockup">
+                        </div>
+                        <div class="project-row-top">
+                            <span class="mono-tag row-num">01</span>
+                            <span class="mono-tag row-cat">Local Discovery &amp; Geo</span>
+                        </div>
+                        <div class="project-row-main">
+                            <h3>Ma'ed — Local Discovery</h3>
+                            <p>Ethiopian dining and local business discovery platform featuring GPS proximity search, Mapbox maps, Redis caching, and Dockerized services.</p>
+                        </div>
+                        <div class="project-row-footer">
+                            <div class="card-tags">
+                                <span class="card-tag">Laravel</span>
+                                <span class="card-tag">React</span>
+                                <span class="card-tag">PostGIS</span>
+                                <span class="card-tag">Redis</span>
+                                <span class="card-tag">Docker</span>
+                            </div>
+                            <div class="row-actions">
+                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <a href="https://maed-plum.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo" aria-label="Ma'ed Live Demo">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/eyyuf/local_BIZ_discovery" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="Ma'ed Source Code">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-row scroll-reveal" data-project="hotel-reservation" data-index="02" data-category="Multi-Property System" tabindex="0">
                         <div class="project-row-mobile-img">
                             <img src="hotel_reservation.png" alt="ADAR Hotel Reservation System Mockup">
                         </div>
                         <div class="project-row-top">
-                            <span class="mono-tag row-num">01</span>
+                            <span class="mono-tag row-num">02</span>
                             <span class="mono-tag row-cat">Multi-Property System</span>
                         </div>
                         <div class="project-row-main">
@@ -296,13 +334,13 @@
                         </div>
                     </article>
 
-                    <!-- Project 2 -->
-                    <article class="project-row scroll-reveal" data-project="edgeforge" data-index="02" data-category="Analytics & Trading" tabindex="0">
+                    <!-- Project 3 -->
+                    <article class="project-row scroll-reveal" data-project="edgeforge" data-index="03" data-category="Analytics & Trading" tabindex="0">
                         <div class="project-row-mobile-img">
                             <img src="Screenshot 2026-04-27 184549.png" alt="EdgeForge Platform Mockup">
                         </div>
                         <div class="project-row-top">
-                            <span class="mono-tag row-num">02</span>
+                            <span class="mono-tag row-num">03</span>
                             <span class="mono-tag row-cat">Analytics &amp; Trading</span>
                         </div>
                         <div class="project-row-main">
@@ -333,13 +371,13 @@
                         </div>
                     </article>
 
-                    <!-- Project 3 -->
-                    <article class="project-row scroll-reveal" data-project="kfits" data-index="03" data-category="E-Commerce" tabindex="0">
+                    <!-- Project 4 -->
+                    <article class="project-row scroll-reveal" data-project="kfits" data-index="04" data-category="E-Commerce" tabindex="0">
                         <div class="project-row-mobile-img">
                             <img src="Screenshot 2026-04-27 185310.png" alt="Kfits Fashion Store Mockup">
                         </div>
                         <div class="project-row-top">
-                            <span class="mono-tag row-num">03</span>
+                            <span class="mono-tag row-num">04</span>
                             <span class="mono-tag row-cat">E-Commerce</span>
                         </div>
                         <div class="project-row-main">
@@ -424,6 +462,7 @@
                     <h2 id="modal-title">Project Title</h2>
                     <div id="modal-tags" class="modal-tags"></div>
                     <p id="modal-description">Project description goes here.</p>
+                    <div class="modal-specs" id="modal-specs"></div>
                     <div class="modal-actions">
                         <a href="#" id="modal-live-link" target="_blank" rel="noopener noreferrer" class="btn primary-btn">
                             <span>Live Demo</span>
@@ -475,6 +514,7 @@
     </button>
 
     <script src="script.js"></script>
+    <script type="module" src="robot-scene.js"></script>
 </body>
 
 </html>
