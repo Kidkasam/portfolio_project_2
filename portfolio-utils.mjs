@@ -11,8 +11,8 @@ export const EXPERIENCE_DATA = [
         org: 'Independent & Team Software Projects',
         location: 'Addis Ababa, Ethiopia · Remote',
         highlights: [
-            "Collaborated on Laravel + React platforms (Ma'ed and ADAR Hotels), shipping PostGIS batch imports, Docker and Render deployment config, Redis cache/queue setup, Sanctum RBAC endpoints, and reservation capacity checks.",
-            'Built Django REST Framework backends for EdgeForge (deployed on Vercel and Render) and Kfits (source on GitHub), implementing JWT/OTP auth, PostgreSQL/SQLite schemas, prefetch_related query tuning, and Stripe test-mode checkout.'
+            "Built PostGIS imports, Docker/Render config, Redis caching, Sanctum RBAC, and capacity checks on Ma'ed and ADAR Hotels.",
+            'Built Django REST APIs for EdgeForge (live) and Kfits (GitHub) with JWT/OTP auth, query tuning, and Stripe checkout.'
         ],
         tags: ['Django', 'DRF', 'Laravel', 'PHP', 'React', 'PostgreSQL', 'PostGIS', 'MySQL', 'Redis', 'Docker', 'JWT', 'Sanctum']
     },
@@ -22,8 +22,8 @@ export const EXPERIENCE_DATA = [
         org: 'Adama Science and Technology University (ASTU)',
         location: 'Adama, Ethiopia',
         highlights: [
-            'Undergraduate software engineering track focused on backend systems, relational databases, RESTful API design, and web application architecture.',
-            'Languages: English (Professional).'
+            'Backend systems, relational databases, and web architecture.',
+            'English (Professional).'
         ],
         tags: ['Software Engineering', 'Databases', 'REST APIs', 'Web Architecture']
     }
@@ -39,7 +39,7 @@ export const PROJECT_DATA = {
         width: 1024,
         height: 463,
         tags: ['Laravel 12', 'PHP', 'React 18', 'PostGIS', 'Redis', 'Docker'],
-        description: "Full-stack Ethiopian dining and local business discovery platform (Ma'ed / ማዕድ) for finding restaurants, cafés, bakeries, and local spots across Addis Ababa and Bishoftu with GPS proximity search, Mapbox maps, deals, and owner verification.",
+        description: 'Ethiopian dining and local business discovery app (Ma\'ed / ማዕድ) with GPS search, Mapbox maps, deals, and owner verification.',
         architectureFlow: 'React 18 · Vite · Leaflet/Mapbox → Laravel 12 API (Sanctum, OAuth) → PostgreSQL/PostGIS + Redis → Docker Compose',
         architectureNotes: [
             'Modular Laravel backend separated into 5 domains: Discovery, Identity, Place, Review, and Social.',
@@ -70,7 +70,7 @@ export const PROJECT_DATA = {
         width: 1024,
         height: 460,
         tags: ['Laravel', 'PHP', 'React', 'PostgreSQL', 'Sanctum'],
-        description: 'Multi-hotel reservation platform (ADAR Hotels) supporting Super Admin, Hotel Manager, Receptionist, and Guest roles to coordinate room-type inventory, reservations, walk-ins, invoices, payments, and check-in/check-out operations.',
+        description: 'Multi-hotel booking platform (ADAR Hotels) for Super Admin, Manager, Receptionist, and Guest roles.',
         architectureFlow: 'React Frontend → Laravel API (Sanctum RBAC) → PostgreSQL Transactions & Row-Level Locking → Chapa Test Checkout',
         architectureNotes: [
             'Room-type inventory model backed by database transactions and row-level locking to guard against overbooking.',
@@ -101,7 +101,7 @@ export const PROJECT_DATA = {
         width: 1280,
         height: 581,
         tags: ['Django 6.1', 'DRF', 'React 18', 'PostgreSQL', 'JWT', 'Cloudinary'],
-        description: 'Full-stack trade journal and performance analytics platform originally started in the ALX Software Engineering Program and expanded into a deployed React + Django application for logging executions, auditing risk, and tracking session win rates.',
+        description: 'Trade journal and analytics app (React + Django) for execution logging, risk checks, and win rates.',
         architectureFlow: 'React 18 · Vite · Recharts → Django 6.1 REST API (SimpleJWT) → PostgreSQL + Cloudinary',
         architectureNotes: [
             '6 Django models: Strategy, TradingAccount, Trade, UserProfile, EmailVerification, and PasswordResetToken (hashed token + 6-digit OTP).',
@@ -131,7 +131,7 @@ export const PROJECT_DATA = {
         width: 1280,
         height: 583,
         tags: ['Django', 'DRF', 'SimpleJWT', 'React 19', 'Stripe', 'SQLite'],
-        description: 'Menswear and sustainable fashion e-commerce platform pairing a modular Django REST backend with a React 19 + Framer Motion storefront. Presented intentionally as a source & API walkthrough while local deployment is pending.',
+        description: 'Menswear e-commerce app with a 4-app Django REST API and React 19 storefront. Source only.',
         architectureFlow: 'React 19 · Vite · Framer Motion → Django REST API (SimpleJWT + OTP) → Stripe Checkout → SQLite / PostgreSQL-ready',
         architectureNotes: [
             '4 Django domain apps inside ecommerce_backend: users (auth & OTP), products (catalog/inventory), cart, and orders.',
@@ -160,7 +160,7 @@ export const BLENDER_WORKS = [
         index: '01',
         category: 'Hard-Surface Modeling',
         title: 'Quadruped Mech Drone',
-        description: 'Spherical quadruped mech modeled and textured in Blender 5.2 with twin side cannons, brushed metallic wear, and an emissive optic core.',
+        description: 'Hard-surface mech modeled in Blender 5.2 with twin cannons and emissive optic core.',
         stats: ['35.2k verts', '70.1k tris', '8 materials', 'EEVEE / Cycles'],
         blendFile: 'assets/blender/game_project.blend',
         blendName: 'game_project.blend',
@@ -189,7 +189,7 @@ export const BLENDER_WORKS = [
         index: '02',
         category: 'Character Animation & Lighting',
         title: 'Phil — Walk Cycle Study',
-        description: '24-frame walk-cycle pose and studio lighting setup using the Phil character rig in Blender Cycles. Full .blend source file included.',
+        description: '24-frame walk-cycle animation using the Phil rig in Cycles.',
         stats: ['33.8k verts', '45.7k tris', '24 frames', '24 materials', 'Cycles'],
         blendFile: 'assets/blender/phil.blend',
         blendName: 'phil.blend',
@@ -249,13 +249,13 @@ export function validateContactPayload({ name = '', email = '', message = '', ho
     const fieldErrors = {};
 
     if (cleanName.length < 2) {
-        fieldErrors.name = 'Please enter your name (at least 2 characters).';
+        fieldErrors.name = 'Enter your name.';
     }
     if (!EMAIL_RE.test(cleanEmail)) {
-        fieldErrors.email = 'Please enter a valid email address.';
+        fieldErrors.email = 'Enter a valid email.';
     }
     if (cleanMessage.length < 10) {
-        fieldErrors.message = 'Please enter a short message (at least 10 characters).';
+        fieldErrors.message = 'Write at least 10 characters.';
     }
 
     const valid = Object.keys(fieldErrors).length === 0;

@@ -913,6 +913,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 formStatus.className = 'form-status';
             }
 
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+
             try {
                 const payload = new FormData();
                 payload.append('name', name);
@@ -928,14 +931,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: {
                         'Accept': 'application/json'
                     },
-                    body: payload
+                    body: payload,
+                    signal: controller.signal
                 });
 
                 const result = await response.json().catch(() => ({}));
                 const outcome = classifyContactResponse(response.ok, result);
 
                 if (outcome.status === 'success') {
-                    const successMsg = `Message delivered, ${name}.`;
+                    const successMsg = `Sent. Thanks, ${name}.`;
                     showToast(successMsg);
                     if (formStatus) {
                         formStatus.textContent = successMsg;
@@ -943,7 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     contactForm.reset();
                 } else if (outcome.status === 'activation') {
-                    showToast('Activation link sent to Kidus inbox.', 'error');
+                    showToast('Activation needed — check inbox.', 'error');
                     if (formStatus) {
                         formStatus.textContent = outcome.message;
                         formStatus.className = 'form-status is-warning';
@@ -955,14 +959,24 @@ document.addEventListener('DOMContentLoaded', () => {
                         formStatus.className = 'form-status is-error';
                     }
                 }
-            } catch {
-                const errorMsg = `Network error reaching mail endpoint. Please email ${EMAIL_ADDRESS} directly.`;
-                showToast(errorMsg, 'error');
+            } catch (err) {
+                const mailto = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(`Portfolio Inquiry from ${name}`)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`)}`;
+                const isTimeout = err && err.name === 'AbortError';
+                const errorMsg = isTimeout
+                    ? `Mail server timed out. Email ${EMAIL_ADDRESS} directly:`
+                    : `Network error. Email ${EMAIL_ADDRESS} directly:`;
+                showToast(errorMsg.replace(/:$/, '.'), 'error');
                 if (formStatus) {
-                    formStatus.textContent = errorMsg;
                     formStatus.className = 'form-status is-error';
+                    formStatus.textContent = `${errorMsg} `;
+                    const link = document.createElement('a');
+                    link.href = mailto;
+                    link.textContent = 'Open mail draft ↗';
+                    link.style.textDecoration = 'underline';
+                    formStatus.appendChild(link);
                 }
             } finally {
+                clearTimeout(timeoutId);
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalText;
