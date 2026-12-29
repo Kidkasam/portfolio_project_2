@@ -4,46 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kidus Yonas | Full-Stack Developer</title>
-    <meta name="description" content="Personal portfolio of Kidus Yonas - Full-Stack Developer specializing in React, Django, Laravel, PostgreSQL, MySQL, Redis, and Docker.">
+    <title>Kidus Yonas | Full-Stack Software Engineer</title>
+    <meta name="description" content="Full-Stack Software Engineer specializing in backend architecture, RESTful APIs, React, Django, Laravel, PHP, PostgreSQL, MySQL, Redis, and Docker.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Kidus Yonas | Full-Stack Developer">
-    <meta property="og:description" content="Full-stack systems built with React, Django, Laravel, PostgreSQL, MySQL, Redis, and Docker.">
-    <meta property="og:image" content="hotel_reservation.png">
+    <meta property="og:title" content="Kidus Yonas | Full-Stack Software Engineer">
+    <meta property="og:description" content="Full-stack systems built with React, Django, Laravel, PHP, PostgreSQL, MySQL, Redis, and Docker.">
+    <meta property="og:image" content="assets/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kidus Yonas | Full-Stack Software Engineer">
+    <meta name="twitter:description" content="Full-stack systems built with React, Django, Laravel, PHP, PostgreSQL, MySQL, Redis, and Docker.">
+    <meta name="twitter:image" content="assets/og-preview.jpg">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23060607'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f4f5' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='32'%3EK.%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261229b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-            }
-        }
-    </script>
 </head>
 
 <body>
     <!-- Top Scroll Progress Line -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Fixed 3D Robot Viewport Overlay -->
-    <canvas id="robot-canvas" aria-hidden="true"></canvas>
-
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
         <a href="#home" class="logo">Kidus.</a>
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-nav">
             <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Work</a></li>
+            <li><a href="#blender">3D</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="nav-controls">
-            <button id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-                <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+                <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <circle cx="12" cy="12" r="4.5"></circle>
                     <line x1="12" y1="2" x2="12" y2="4"></line>
                     <line x1="12" y1="20" x2="12" y2="22"></line>
@@ -54,18 +51,18 @@
                     <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
                     <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
                 </svg>
-                <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
-            <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+            <button class="hamburger" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section: Architectural Grid + Spotlight + 3D Optic Robot -->
+    <!-- Hero Section -->
     <header id="home" class="hero section">
         <div class="hero-grid-base" aria-hidden="true"></div>
         <div class="hero-grid-glow" aria-hidden="true"></div>
@@ -75,7 +72,7 @@
             <div class="hero-main-grid">
                 <div class="hero-content">
                     <p class="hero-kicker reveal-line">
-                        <span class="reveal-inner">KIDUS YONAS — FULL-STACK DEVELOPER</span>
+                        <span class="reveal-inner">KIDUS YONAS — BACKEND &amp; FULL-STACK ENGINEER</span>
                     </p>
 
                     <h1 class="hero-title" aria-label="Full-stack systems built with precision.">
@@ -85,20 +82,20 @@
                     </h1>
 
                     <p class="subtitle reveal-fade">
-                        Web applications and APIs built with React, Django, Laravel, PostgreSQL, MySQL, Redis, and Docker.
+                        Software Engineering student at ASTU building REST APIs, database schemas, and React interfaces with Django, Laravel, PHP, PostgreSQL, MySQL, Redis, and Docker.
                     </p>
 
                     <div class="hero-btns reveal-fade">
                         <a href="#projects" class="btn primary-btn magnetic-btn">
                             <span>View Work</span>
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
                         <a href="kidus_CV.pdf" class="btn secondary-btn magnetic-btn" download>
                             <span>Download CV</span>
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -109,46 +106,32 @@
                     <div class="hero-socials reveal-fade">
                         <a href="https://github.com/Kidkasam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                             <span>GitHub</span>
-                            <span class="arrow-diag">↗</span>
+                            <span class="arrow-diag" aria-hidden="true">↗</span>
                         </a>
                         <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                             <span>LinkedIn</span>
-                            <span class="arrow-diag">↗</span>
+                            <span class="arrow-diag" aria-hidden="true">↗</span>
                         </a>
                         <a href="mailto:kidus6135@gmail.com" aria-label="Email">
                             <span>kidus6135@gmail.com</span>
-                            <span class="arrow-diag">↗</span>
+                            <span class="arrow-diag" aria-hidden="true">↗</span>
                         </a>
                     </div>
-                </div>
-
-                <!-- 3D Robot Stage Space -->
-                <div class="hero-robot-stage" id="hero-robot-stage" aria-hidden="true">
-                    <span class="mono-tag robot-loader" id="robot-loader">Loading 3D...</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- About Section (Mechanical Shutter + Stack Inspector) -->
+    <!-- About Section -->
     <section id="about" class="section about">
-        <!-- Realistic Mechanical Shutter Edge -->
-        <div class="shutter-rail" id="shutter-rail" aria-hidden="true">
-            <div class="shutter-slats"></div>
-            <div class="shutter-latch latch-left"></div>
-            <div class="shutter-seam"></div>
-            <div class="shutter-latch latch-right"></div>
-        </div>
-
         <div class="container">
             <div class="section-header scroll-reveal">
                 <div class="header-split">
                     <h2 class="section-title">About</h2>
-                    <p class="section-subtitle">Full-stack developer building scalable web systems from database schema to user interface.</p>
+                    <p class="section-subtitle">Backend-focused full-stack developer building reliable web systems from database schema to user interface.</p>
                 </div>
             </div>
 
-            <!-- Bio + Meta Row -->
             <div class="about-overview scroll-reveal">
                 <div class="about-statement">
                     <p class="lead-text">
@@ -158,11 +141,11 @@
                 <div class="about-meta">
                     <div class="meta-row">
                         <span class="mono-tag">Focus</span>
-                        <span class="meta-val">Full-Stack Web &amp; APIs</span>
+                        <span class="meta-val">Backend &amp; Full-Stack APIs</span>
                     </div>
                     <div class="meta-row">
                         <span class="mono-tag">Based</span>
-                        <span class="meta-val">Ethiopia · Remote</span>
+                        <span class="meta-val">Addis Ababa, Ethiopia · Remote</span>
                     </div>
                     <div class="meta-row">
                         <span class="mono-tag">Resume</span>
@@ -171,28 +154,53 @@
                 </div>
             </div>
 
-            <!-- 3-Column Architectural Discipline Grid -->
-            <div class="about-disciplines scroll-reveal">
-                <div class="discipline-cell" data-stack-group="frontend">
+            <!-- Accessible 3-Column Capability Tabs linked to Stack Ledger -->
+            <div class="about-disciplines scroll-reveal" role="tablist" aria-label="Technical capability areas">
+                <button
+                    type="button"
+                    class="discipline-cell is-selected"
+                    role="tab"
+                    id="cap-tab-frontend"
+                    aria-selected="true"
+                    aria-controls="ledger-row-frontend"
+                    data-stack-group="frontend"
+                >
                     <span class="mono-tag">01</span>
                     <h3>Frontend</h3>
                     <p>Component-driven interfaces, predictable state, and responsive layouts built with React and Tailwind CSS.</p>
-                </div>
-                <div class="discipline-cell" data-stack-group="backend">
+                </button>
+                <button
+                    type="button"
+                    class="discipline-cell"
+                    role="tab"
+                    id="cap-tab-backend"
+                    aria-selected="false"
+                    aria-controls="ledger-row-backend"
+                    tabindex="-1"
+                    data-stack-group="backend"
+                >
                     <span class="mono-tag">02</span>
                     <h3>Backend &amp; APIs</h3>
-                    <p>Modular RESTful services, JWT authentication, and server architecture in Django, Laravel, PHP, and Python.</p>
-                </div>
-                <div class="discipline-cell" data-stack-group="infra">
+                    <p>Modular RESTful services, JWT &amp; Sanctum authentication, and server architecture in Django, Laravel, PHP, and Python.</p>
+                </button>
+                <button
+                    type="button"
+                    class="discipline-cell"
+                    role="tab"
+                    id="cap-tab-infra"
+                    aria-selected="false"
+                    aria-controls="ledger-row-infra"
+                    tabindex="-1"
+                    data-stack-group="infra"
+                >
                     <span class="mono-tag">03</span>
                     <h3>Data &amp; Infra</h3>
-                    <p>Relational schemas in PostgreSQL and MySQL, caching with Redis, and reproducible Docker environments.</p>
-                </div>
+                    <p>Relational schemas in PostgreSQL/PostGIS and MySQL, caching with Redis, and reproducible Docker environments.</p>
+                </button>
             </div>
 
-            <!-- Hairline Stack Ledger -->
             <div class="stack-ledger scroll-reveal" id="stack-ledger">
-                <div class="ledger-row" data-stack-group="frontend">
+                <div class="ledger-row" id="ledger-row-frontend" role="tabpanel" aria-labelledby="cap-tab-frontend" data-stack-group="frontend">
                     <h4 class="ledger-label">Frontend</h4>
                     <div class="skills">
                         <span class="skill-tag">React</span>
@@ -201,7 +209,7 @@
                         <span class="skill-tag">HTML5 &amp; CSS3</span>
                     </div>
                 </div>
-                <div class="ledger-row" data-stack-group="backend">
+                <div class="ledger-row" id="ledger-row-backend" role="tabpanel" aria-labelledby="cap-tab-backend" data-stack-group="backend">
                     <h4 class="ledger-label">Backend</h4>
                     <div class="skills">
                         <span class="skill-tag">Django</span>
@@ -212,7 +220,7 @@
                         <span class="skill-tag">JWT</span>
                     </div>
                 </div>
-                <div class="ledger-row" data-stack-group="infra">
+                <div class="ledger-row" id="ledger-row-infra" role="tabpanel" aria-labelledby="cap-tab-infra" data-stack-group="infra">
                     <h4 class="ledger-label">Data &amp; Infra</h4>
                     <div class="skills">
                         <span class="skill-tag">PostgreSQL</span>
@@ -220,9 +228,23 @@
                         <span class="skill-tag">Redis</span>
                         <span class="skill-tag">Docker</span>
                         <span class="skill-tag">Git &amp; GitHub</span>
+                        <span class="skill-tag">Postman</span>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Experience & Track Record Section -->
+    <section id="experience" class="section experience">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <div class="header-split">
+                    <h2 class="section-title">Experience</h2>
+                    <p class="section-subtitle">Software engineering projects and academic background.</p>
+                </div>
+            </div>
+            <div class="timeline-list" id="experience-list"></div>
         </div>
     </section>
 
@@ -232,12 +254,12 @@
             <div class="section-header scroll-reveal">
                 <div class="header-split">
                     <h2 class="section-title">Work</h2>
-                    <p class="section-subtitle">Select an entry to preview or inspect details.</p>
+                    <p class="section-subtitle">Select an entry to preview or open full architecture &amp; ownership notes.</p>
                 </div>
             </div>
 
             <div class="projects-showcase">
-                <!-- Sticky Desktop Preview Viewport -->
+                <!-- Sticky Left Column: Preview Frame -->
                 <div class="project-stage scroll-reveal" aria-live="polite">
                     <div class="stage-frame">
                         <div class="stage-topbar">
@@ -246,12 +268,12 @@
                         </div>
 
                         <div class="stage-image-wrap">
-                            <img id="stage-image" src="maed_discovery.jpg" alt="Ma'ed Local Discovery Platform Preview">
+                            <img id="stage-image" src="assets/projects/maed_discovery.webp" alt="Ma'ed Local Discovery Platform Preview" width="1024" height="463" decoding="async">
                         </div>
 
                         <div class="stage-bottombar">
                             <span class="stage-title" id="stage-title">Ma'ed — Local Discovery</span>
-                            <button class="stage-inspect-btn" id="stage-inspect-btn" type="button">Details ↗</button>
+                            <button class="stage-inspect-btn" id="stage-inspect-btn" type="button">Case Study ↗</button>
                         </div>
                     </div>
                 </div>
@@ -259,13 +281,13 @@
                 <!-- Interactive Hairline Project Index -->
                 <div class="project-list" id="project-list">
                     <!-- Project 1: Ma'ed -->
-                    <article class="project-row active scroll-reveal" data-project="maed" data-index="01" data-category="Local Discovery & Geo" tabindex="0">
+                    <article class="project-row active scroll-reveal" data-project="maed" tabindex="0">
                         <div class="project-row-mobile-img">
-                            <img src="maed_discovery.jpg" alt="Ma'ed Local Discovery Platform Mockup">
+                            <img src="assets/projects/maed_discovery.webp" alt="Ma'ed Local Discovery Platform Mockup" width="1024" height="463" loading="lazy" decoding="async">
                         </div>
                         <div class="project-row-top">
                             <span class="mono-tag row-num">01</span>
-                            <span class="mono-tag row-cat">Local Discovery &amp; Geo</span>
+                            <span class="mono-tag row-cat">Local Discovery &amp; Geo · Core Contributor</span>
                         </div>
                         <div class="project-row-main">
                             <h3>Ma'ed — Local Discovery</h3>
@@ -280,16 +302,16 @@
                                 <span class="card-tag">Docker</span>
                             </div>
                             <div class="row-actions">
-                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <button class="btn-inline open-modal" type="button">Case Study</button>
                                 <a href="https://maed-plum.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo" aria-label="Ma'ed Live Demo">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                         <polyline points="15 3 21 3 21 9"></polyline>
                                         <line x1="10" y1="14" x2="21" y2="3"></line>
                                     </svg>
                                 </a>
                                 <a href="https://github.com/eyyuf/local_BIZ_discovery" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="Ma'ed Source Code">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                                     </svg>
                                 </a>
@@ -297,36 +319,37 @@
                         </div>
                     </article>
 
-                    <!-- Project 2 -->
-                    <article class="project-row scroll-reveal" data-project="hotel-reservation" data-index="02" data-category="Multi-Property System" tabindex="0">
+                    <!-- Project 2: Hotel Reservation System -->
+                    <article class="project-row scroll-reveal" data-project="hotel-reservation" tabindex="0">
                         <div class="project-row-mobile-img">
-                            <img src="hotel_reservation.png" alt="ADAR Hotel Reservation System Mockup">
+                            <img src="assets/projects/hotel_reservation.webp" alt="ADAR Hotel Reservation System Mockup" width="1024" height="460" loading="lazy" decoding="async">
                         </div>
                         <div class="project-row-top">
                             <span class="mono-tag row-num">02</span>
-                            <span class="mono-tag row-cat">Multi-Property System</span>
+                            <span class="mono-tag row-cat">Multi-Property System · Backend Contributor</span>
                         </div>
                         <div class="project-row-main">
                             <h3>Hotel Reservation System</h3>
-                            <p>Multi-hotel reservation platform for managing rooms, guests, bookings, payments, and daily operations.</p>
+                            <p>Multi-hotel reservation platform with 4-role Sanctum access control, transactional overbooking protection, and Chapa test-mode checkout.</p>
                         </div>
                         <div class="project-row-footer">
                             <div class="card-tags">
+                                <span class="card-tag">Laravel</span>
+                                <span class="card-tag">PHP</span>
+                                <span class="card-tag">PostgreSQL</span>
                                 <span class="card-tag">React</span>
-                                <span class="card-tag">Full-Stack</span>
-                                <span class="card-tag">Tailwind CSS</span>
                             </div>
                             <div class="row-actions">
-                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <button class="btn-inline open-modal" type="button">Case Study</button>
                                 <a href="https://adar-hotels.vercel.app/reservation" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo" aria-label="Hotel Reservation System Live Demo">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                         <polyline points="15 3 21 3 21 9"></polyline>
                                         <line x1="10" y1="14" x2="21" y2="3"></line>
                                     </svg>
                                 </a>
                                 <a href="https://github.com/eyyuf/hotel_reservation" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="Hotel Reservation System Source Code">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                                     </svg>
                                 </a>
@@ -334,36 +357,37 @@
                         </div>
                     </article>
 
-                    <!-- Project 3 -->
-                    <article class="project-row scroll-reveal" data-project="edgeforge" data-index="03" data-category="Analytics & Trading" tabindex="0">
+                    <!-- Project 3: EdgeForge -->
+                    <article class="project-row scroll-reveal" data-project="edgeforge" tabindex="0">
                         <div class="project-row-mobile-img">
-                            <img src="Screenshot 2026-04-27 184549.png" alt="EdgeForge Platform Mockup">
+                            <img src="assets/projects/edgeforge_preview.webp" alt="EdgeForge Platform Mockup" width="1280" height="581" loading="lazy" decoding="async">
                         </div>
                         <div class="project-row-top">
                             <span class="mono-tag row-num">03</span>
-                            <span class="mono-tag row-cat">Analytics &amp; Trading</span>
+                            <span class="mono-tag row-cat">Analytics &amp; Trading · Sole Author</span>
                         </div>
                         <div class="project-row-main">
                             <h3>EdgeForge</h3>
-                            <p>Trade journal built with React and Django for tracking executions, auditing risk, and analyzing performance.</p>
+                            <p>Trade journal built with React and Django REST Framework featuring automated PnL calculations, JWT/OTP auth, and equity-curve analytics.</p>
                         </div>
                         <div class="project-row-footer">
                             <div class="card-tags">
-                                <span class="card-tag">React</span>
                                 <span class="card-tag">Django</span>
-                                <span class="card-tag">PostgreSQL</span>
+                                <span class="card-tag">React</span>
+                                <span class="card-tag">JWT</span>
+                                <span class="card-tag">Cloudinary</span>
                             </div>
                             <div class="row-actions">
-                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <button class="btn-inline open-modal" type="button">Case Study</button>
                                 <a href="https://edgeforge-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" title="Live Demo" aria-label="EdgeForge Live Demo">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                         <polyline points="15 3 21 3 21 9"></polyline>
                                         <line x1="10" y1="14" x2="21" y2="3"></line>
                                     </svg>
                                 </a>
                                 <a href="https://github.com/Kidkasam/edgeforge" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="EdgeForge Source Code">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                                     </svg>
                                 </a>
@@ -371,29 +395,30 @@
                         </div>
                     </article>
 
-                    <!-- Project 4 -->
-                    <article class="project-row scroll-reveal" data-project="kfits" data-index="04" data-category="E-Commerce" tabindex="0">
+                    <!-- Project 4: Kfits -->
+                    <article class="project-row scroll-reveal" data-project="kfits" tabindex="0">
                         <div class="project-row-mobile-img">
-                            <img src="Screenshot 2026-04-27 185310.png" alt="Kfits Fashion Store Mockup">
+                            <img src="assets/projects/kfits_preview.webp" alt="Kfits Fashion Store Mockup" width="1280" height="583" loading="lazy" decoding="async">
                         </div>
                         <div class="project-row-top">
                             <span class="mono-tag row-num">04</span>
-                            <span class="mono-tag row-cat">E-Commerce</span>
+                            <span class="mono-tag row-cat">E-Commerce · Sole Author · Source Only</span>
                         </div>
                         <div class="project-row-main">
                             <h3>Kfits</h3>
-                            <p>Menswear and sustainable fashion storefront powered by React and Django with streamlined catalog and checkout flows.</p>
+                            <p>Menswear e-commerce storefront pairing a 4-app Django REST API (SimpleJWT, OTP, Stripe) with React 19 and Framer Motion.</p>
                         </div>
                         <div class="project-row-footer">
                             <div class="card-tags">
-                                <span class="card-tag">React</span>
                                 <span class="card-tag">Django</span>
-                                <span class="card-tag">E-Commerce</span>
+                                <span class="card-tag">React 19</span>
+                                <span class="card-tag">SimpleJWT</span>
+                                <span class="card-tag">Stripe</span>
                             </div>
                             <div class="row-actions">
-                                <button class="btn-inline open-modal" type="button">Details</button>
+                                <button class="btn-inline open-modal" type="button">Case Study</button>
                                 <a href="https://github.com/Kidkasam/ecommerce" target="_blank" rel="noopener noreferrer" class="icon-link" title="Source Code" aria-label="Kfits Source Code">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                                     </svg>
                                 </a>
@@ -402,6 +427,19 @@
                     </article>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- 3D & Blender Showcase (Screenshots + Downloadable .blend Files) -->
+    <section id="blender" class="section blender">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <div class="header-split">
+                    <h2 class="section-title">3D &amp; Blender</h2>
+                    <p class="section-subtitle">Static renders, viewport captures, and downloadable .blend source files.</p>
+                </div>
+            </div>
+            <div class="blender-grid" id="blender-grid"></div>
         </div>
     </section>
 
@@ -411,35 +449,59 @@
             <div class="contact-layout scroll-reveal">
                 <div class="contact-intro">
                     <h2 class="section-title">Contact</h2>
-                    <p>Open to engineering roles, freelance builds, and collaborations.</p>
+                    <p>Open to software engineering internships, backend/full-stack roles, and collaborations.</p>
 
                     <div class="contact-direct">
                         <div class="email-row">
                             <a href="mailto:kidus6135@gmail.com" class="email-link">
                                 <span>kidus6135@gmail.com</span>
-                                <span class="arrow-diag">↗</span>
+                                <span class="arrow-diag" aria-hidden="true">↗</span>
                             </a>
                             <button type="button" id="copy-email-btn" class="copy-btn" aria-label="Copy email address">Copy</button>
+                        </div>
+
+                        <div class="contact-meta-list">
+                            <div class="meta-row">
+                                <span class="mono-tag">Location</span>
+                                <span class="meta-val">Addis Ababa, Ethiopia (UTC+3)</span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="mono-tag">Availability</span>
+                                <span class="meta-val">Remote &amp; Local Roles / Internships</span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="mono-tag">Links</span>
+                                <span class="contact-meta-links">
+                                    <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer" class="meta-link">LinkedIn ↗</a>
+                                    <a href="https://github.com/Kidkasam" target="_blank" rel="noopener noreferrer" class="meta-link">GitHub ↗</a>
+                                    <a href="kidus_CV.pdf" class="meta-link" download>CV ↗</a>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="contact-card">
-                    <form id="contact-form" class="contact-form">
+                    <form id="contact-form" class="contact-form" action="https://formsubmit.co/kidus6135@gmail.com" method="POST" novalidate>
                         <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-honeypot" aria-hidden="true">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="name">Name</label>
-                                <input type="text" id="name" name="name" placeholder="Dawit Bekele" required>
+                                <input type="text" id="name" name="name" placeholder="Dawit Bekele" required autocomplete="name">
+                                <span class="field-error" id="error-name" aria-live="polite"></span>
                             </div>
                             <div class="form-group">
                                 <label for="email">Email</label>
-                                <input type="email" id="email" name="email" placeholder="dawit@example.com" required>
+                                <input type="email" id="email" name="email" placeholder="dawit@example.com" required autocomplete="email">
+                                <span class="field-error" id="error-email" aria-live="polite"></span>
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
                             <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or role..." required></textarea>
+                            <span class="field-error" id="error-message" aria-live="polite"></span>
                         </div>
                         <button type="submit" class="btn primary-btn btn-large" id="submit-btn">Send Message</button>
                         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
@@ -449,24 +511,65 @@
         </div>
     </section>
 
-    <!-- Project Details Modal -->
-    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close modal">&times;</button>
+    <!-- Accessible Project Case Study Modal -->
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-content" tabindex="-1">
+            <button type="button" class="close-modal" id="close-modal-btn" aria-label="Close case study dialog">&times;</button>
             <div class="modal-body">
-                <div class="modal-img">
-                    <img id="modal-image" src="" alt="Project Preview">
+                <div class="modal-media-bar" id="modal-media-bar">
+                    <div class="modal-media-tabs" role="tablist" aria-label="Project media view">
+                        <button type="button" class="media-tab active" role="tab" id="media-tab-shot" aria-selected="true" aria-controls="modal-shot-pane">Screenshot</button>
+                        <button type="button" class="media-tab" role="tab" id="media-tab-live" aria-selected="false" aria-controls="modal-live-pane" tabindex="-1">Live Site</button>
+                    </div>
+                    <a href="#" id="modal-media-open" target="_blank" rel="noopener noreferrer" class="media-open-link">Open Live Site ↗</a>
                 </div>
+
+                <div class="modal-img" id="modal-shot-pane" role="tabpanel" aria-labelledby="media-tab-shot">
+                    <img id="modal-image" src="" alt="Project Preview" decoding="async">
+                </div>
+
+                <div class="modal-live-pane" id="modal-live-pane" role="tabpanel" aria-labelledby="media-tab-live" hidden>
+                    <iframe id="modal-live-iframe" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+                    <div class="iframe-fallback" id="iframe-fallback" hidden>
+                        <p class="mono-tag">Embed Preview Unavailable</p>
+                        <p>This site may block embedded framing or take longer to respond.</p>
+                        <a href="#" id="iframe-fallback-link" target="_blank" rel="noopener noreferrer" class="btn primary-btn">Open Live Site ↗</a>
+                    </div>
+                </div>
+
                 <div class="modal-info">
-                    <span class="mono-tag modal-eyebrow" id="modal-eyebrow">01</span>
+                    <div class="modal-heading-row">
+                        <span class="mono-tag modal-eyebrow" id="modal-eyebrow">01</span>
+                        <span class="mono-tag modal-status-tag" id="modal-status-tag">Live + Source</span>
+                    </div>
                     <h2 id="modal-title">Project Title</h2>
                     <div id="modal-tags" class="modal-tags"></div>
-                    <p id="modal-description">Project description goes here.</p>
-                    <div class="modal-specs" id="modal-specs"></div>
+
+                    <div class="modal-tabs" role="tablist" aria-label="Case study sections">
+                        <button type="button" class="modal-tab active" role="tab" id="mtab-overview" aria-selected="true" aria-controls="mpanel-overview">Case Study</button>
+                        <button type="button" class="modal-tab" role="tab" id="mtab-arch" aria-selected="false" aria-controls="mpanel-arch" tabindex="-1">Architecture</button>
+                        <button type="button" class="modal-tab" role="tab" id="mtab-ownership" aria-selected="false" aria-controls="mpanel-ownership" tabindex="-1">Ownership &amp; Specs</button>
+                    </div>
+
+                    <div class="modal-panel" id="mpanel-overview" role="tabpanel" aria-labelledby="mtab-overview">
+                        <p id="modal-description">Project description goes here.</p>
+                    </div>
+
+                    <div class="modal-panel" id="mpanel-arch" role="tabpanel" aria-labelledby="mtab-arch" hidden>
+                        <p class="arch-flow" id="modal-arch-flow"></p>
+                        <ul class="modal-bullets" id="modal-arch-notes"></ul>
+                    </div>
+
+                    <div class="modal-panel" id="mpanel-ownership" role="tabpanel" aria-labelledby="mtab-ownership" hidden>
+                        <p class="ownership-role mono-tag" id="modal-ownership-role"></p>
+                        <ul class="modal-bullets" id="modal-ownership-items"></ul>
+                        <div class="modal-specs" id="modal-specs"></div>
+                    </div>
+
                     <div class="modal-actions">
                         <a href="#" id="modal-live-link" target="_blank" rel="noopener noreferrer" class="btn primary-btn">
                             <span>Live Demo</span>
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                 <polyline points="15 3 21 3 21 9"></polyline>
                                 <line x1="10" y1="14" x2="21" y2="3"></line>
@@ -474,12 +577,29 @@
                         </a>
                         <a href="#" id="modal-repo-link" target="_blank" rel="noopener noreferrer" class="btn secondary-btn">
                             <span>Source Code</span>
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                             </svg>
                         </a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Lightbox for Full-Size Blender Renders -->
+    <div id="media-lightbox" class="modal lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="modal-content lightbox-content" tabindex="-1">
+            <button type="button" class="close-modal" id="close-lightbox-btn" aria-label="Close image preview">&times;</button>
+            <div class="lightbox-stage">
+                <img id="lightbox-image" src="" alt="" decoding="async">
+            </div>
+            <div class="lightbox-footer">
+                <div>
+                    <h3 id="lightbox-title">Preview</h3>
+                    <p class="mono-tag" id="lightbox-caption"></p>
+                </div>
+                <a href="#" id="lightbox-download" class="btn secondary-btn" download>Download .blend ↓</a>
             </div>
         </div>
     </div>
@@ -492,7 +612,7 @@
         <div class="container footer-inner">
             <div class="footer-brand">
                 <span class="footer-logo">Kidus.</span>
-                <p>Full-Stack Developer</p>
+                <p>Full-Stack Software Engineer</p>
             </div>
             <div class="footer-links">
                 <a href="https://www.linkedin.com/in/kidus-yonas/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -506,15 +626,14 @@
     </footer>
 
     <!-- Back to Top Button -->
-    <button id="scrollTopBtn" title="Back to top" aria-label="Scroll to top">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+    <button id="scrollTopBtn" type="button" title="Back to top" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="12" y1="19" x2="12" y2="5"></line>
             <polyline points="5 12 12 5 19 12"></polyline>
         </svg>
     </button>
 
-    <script src="script.js"></script>
-    <script type="module" src="robot-scene.js"></script>
+    <script type="module" src="script.js?v=20261229b"></script>
 </body>
 
 </html>
