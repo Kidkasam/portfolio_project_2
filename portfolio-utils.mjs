@@ -6,6 +6,16 @@ export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL_ADDRESS}`;
 
 export const EXPERIENCE_DATA = [
     {
+        period: '2026 – Present',
+        role: '3D Artist & Animator',
+        org: 'Independent Blender Projects',
+        location: 'Addis Ababa, Ethiopia · Remote',
+        highlights: [
+            'Modeled hard-surface assets and animated rigged walk-cycle scenes in Blender 5.2 (Cycles / EEVEE).'
+        ],
+        tags: ['Blender', 'Hard-Surface', 'Rigging', 'Cycles']
+    },
+    {
         period: '2024 – Present',
         role: 'Backend & Full-Stack Developer',
         org: 'Independent & Team Software Projects',

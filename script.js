@@ -6,7 +6,7 @@ import {
     BLENDER_WORKS,
     classifyContactResponse,
     validateContactPayload
-} from './portfolio-utils.mjs';
+} from './portfolio-utils.mjs?v=20261230e';
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

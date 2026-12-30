@@ -36,10 +36,11 @@ test('all projects have verified fields, existing WebP assets, and no bracket pl
 });
 
 test('experience contains realistic verified entries without placeholders', () => {
-    assert.equal(EXPERIENCE_DATA.length, 2);
+    assert.equal(EXPERIENCE_DATA.length, 3);
     const combined = JSON.stringify(EXPERIENCE_DATA);
     assert.ok(!combined.includes('[Company'));
     assert.ok(!combined.includes('[Start Date'));
+    assert.ok(combined.includes('2026 – Present'));
     assert.ok(combined.includes('Adama Science and Technology University'));
 });
 
