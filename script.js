@@ -519,133 +519,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const modal = document.querySelector('#project-modal');
     const closeModalBtn = document.querySelector('#close-modal-btn');
-    const mediaBar = document.querySelector('#modal-media-bar');
-    const mediaTabShot = document.querySelector('#media-tab-shot');
-    const mediaTabLive = document.querySelector('#media-tab-live');
-    const mediaOpenLink = document.querySelector('#modal-media-open');
-    const shotPane = document.querySelector('#modal-shot-pane');
-    const livePane = document.querySelector('#modal-live-pane');
-    const liveIframe = document.querySelector('#modal-live-iframe');
-    const iframeFallback = document.querySelector('#iframe-fallback');
-    const iframeFallbackLink = document.querySelector('#iframe-fallback-link');
-    const modalTabs = Array.from(document.querySelectorAll('.modal-tab'));
-    const modalPanels = Array.from(document.querySelectorAll('.modal-panel'));
 
     let lastTriggerEl = null;
-    let currentModalLiveUrl = '';
-    let iframeTimeoutId = null;
-
-    const clearIframeTimer = () => {
-        if (iframeTimeoutId !== null) {
-            clearTimeout(iframeTimeoutId);
-            iframeTimeoutId = null;
-        }
-    };
-
-    const setMediaMode = (mode) => {
-        const showLive = mode === 'live' && Boolean(currentModalLiveUrl);
-
-        if (mediaTabShot && mediaTabLive) {
-            mediaTabShot.classList.toggle('active', !showLive);
-            mediaTabShot.setAttribute('aria-selected', String(!showLive));
-            mediaTabShot.setAttribute('tabindex', !showLive ? '0' : '-1');
-
-            mediaTabLive.classList.toggle('active', showLive);
-            mediaTabLive.setAttribute('aria-selected', String(showLive));
-            mediaTabLive.setAttribute('tabindex', showLive ? '0' : '-1');
-        }
-
-        if (shotPane) shotPane.hidden = showLive;
-        if (livePane) livePane.hidden = !showLive;
-
-        clearIframeTimer();
-
-        if (showLive && liveIframe && iframeFallback) {
-            iframeFallback.hidden = true;
-            if (liveIframe.getAttribute('src') !== currentModalLiveUrl) {
-                liveIframe.setAttribute('src', currentModalLiveUrl);
-            }
-            if (iframeFallbackLink) iframeFallbackLink.href = currentModalLiveUrl;
-
-            iframeTimeoutId = setTimeout(() => {
-                // Show fallback action bar after timeout in case framing is blocked or slow
-                iframeFallback.hidden = false;
-            }, 6000);
-        } else if (liveIframe) {
-            liveIframe.removeAttribute('src');
-        }
-    };
-
-    if (liveIframe) {
-        liveIframe.addEventListener('load', () => {
-            if (!liveIframe.getAttribute('src')) return;
-            clearIframeTimer();
-        });
-        liveIframe.addEventListener('error', () => {
-            clearIframeTimer();
-            if (iframeFallback) iframeFallback.hidden = false;
-        });
-    }
-
-    if (mediaTabShot && mediaTabLive) {
-        const mTabs = [mediaTabShot, mediaTabLive];
-        mediaTabShot.addEventListener('click', () => setMediaMode('shot'));
-        mediaTabLive.addEventListener('click', () => setMediaMode('live'));
-        mTabs.forEach((tab, idx) => {
-            tab.addEventListener('keydown', (e) => {
-                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-                e.preventDefault();
-                const next = mTabs[(idx + 1) % mTabs.length];
-                if (!next.hidden) {
-                    setMediaMode(next === mediaTabLive ? 'live' : 'shot');
-                    next.focus();
-                }
-            });
-        });
-    }
-
-    const setModalTab = (index) => {
-        modalTabs.forEach((tab, i) => {
-            const active = i === index;
-            tab.classList.toggle('active', active);
-            tab.setAttribute('aria-selected', String(active));
-            tab.setAttribute('tabindex', active ? '0' : '-1');
-        });
-        modalPanels.forEach((panel, i) => {
-            panel.hidden = i !== index;
-        });
-    };
-
-    modalTabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => setModalTab(idx));
-        tab.addEventListener('keydown', (e) => {
-            let nextIdx = idx;
-            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % modalTabs.length;
-            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + modalTabs.length) % modalTabs.length;
-            else if (e.key === 'Home') nextIdx = 0;
-            else if (e.key === 'End') nextIdx = modalTabs.length - 1;
-            else return;
-            e.preventDefault();
-            setModalTab(nextIdx);
-            modalTabs[nextIdx].focus();
-        });
-    });
 
     const getFocusableInModal = () => {
         if (!modal) return [];
         return Array.from(
-            modal.querySelectorAll('a[href], button:not([disabled]), iframe, input, textarea, [tabindex]:not([tabindex="-1"])')
+            modal.querySelectorAll('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])')
         ).filter((el) => !el.hidden && el.offsetParent !== null && !el.closest('[hidden]'));
-    };
-
-    const fillList = (container, items) => {
-        if (!container) return;
-        container.innerHTML = '';
-        (items || []).forEach((text) => {
-            const li = document.createElement('li');
-            li.textContent = text;
-            container.appendChild(li);
-        });
     };
 
     const openModal = (projectId, triggerEl = null) => {
@@ -653,24 +534,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!data || !modal) return;
 
         lastTriggerEl = triggerEl || document.activeElement;
-        currentModalLiveUrl = data.live || '';
 
-        const modalEyebrow = document.querySelector('#modal-eyebrow');
-        const modalStatusTag = document.querySelector('#modal-status-tag');
         const modalTitle = document.querySelector('#modal-title');
         const modalImg = document.querySelector('#modal-image');
         const modalDesc = document.querySelector('#modal-description');
-        const modalArchFlow = document.querySelector('#modal-arch-flow');
-        const modalArchNotes = document.querySelector('#modal-arch-notes');
-        const modalOwnerRole = document.querySelector('#modal-ownership-role');
-        const modalOwnerItems = document.querySelector('#modal-ownership-items');
-        const specsContainer = document.querySelector('#modal-specs');
         const tagsContainer = document.querySelector('#modal-tags');
         const liveBtn = document.querySelector('#modal-live-link');
         const repoBtn = document.querySelector('#modal-repo-link');
 
-        if (modalEyebrow) modalEyebrow.textContent = `${data.index} — ${data.category}`;
-        if (modalStatusTag) modalStatusTag.textContent = data.statusLabel;
         if (modalTitle) modalTitle.textContent = data.title;
         if (modalImg) {
             modalImg.src = data.image;
@@ -679,26 +550,6 @@ document.addEventListener('DOMContentLoaded', () => {
             modalImg.height = data.height;
         }
         if (modalDesc) modalDesc.textContent = data.description;
-        if (modalArchFlow) modalArchFlow.textContent = data.architectureFlow;
-        fillList(modalArchNotes, data.architectureNotes);
-        if (modalOwnerRole) modalOwnerRole.textContent = data.ownershipRole;
-        fillList(modalOwnerItems, data.ownershipItems);
-
-        if (specsContainer) {
-            specsContainer.innerHTML = '';
-            data.specs.forEach((spec) => {
-                const row = document.createElement('div');
-                row.className = 'modal-spec-row';
-                const label = document.createElement('span');
-                label.className = 'mono-tag';
-                label.textContent = spec.label;
-                const val = document.createElement('span');
-                val.className = 'modal-spec-val';
-                val.textContent = spec.value;
-                row.append(label, val);
-                specsContainer.appendChild(row);
-            });
-        }
 
         if (tagsContainer) {
             tagsContainer.innerHTML = '';
@@ -710,21 +561,14 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        const hasLive = Boolean(currentModalLiveUrl);
-        if (mediaBar) mediaBar.hidden = !hasLive;
-        if (mediaOpenLink && hasLive) mediaOpenLink.href = currentModalLiveUrl;
-
         if (liveBtn) {
-            liveBtn.style.display = hasLive ? 'inline-flex' : 'none';
-            if (hasLive) liveBtn.href = currentModalLiveUrl;
+            liveBtn.style.display = data.live ? 'inline-flex' : 'none';
+            if (data.live) liveBtn.href = data.live;
         }
         if (repoBtn) {
             repoBtn.style.display = data.repo ? 'inline-flex' : 'none';
             if (data.repo) repoBtn.href = data.repo;
         }
-
-        setMediaMode('shot');
-        setModalTab(0);
 
         modal.hidden = false;
         modal.classList.add('active');
@@ -735,8 +579,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const closeModal = () => {
         if (!modal || modal.hidden) return;
-        clearIframeTimer();
-        if (liveIframe) liveIframe.removeAttribute('src');
         modal.classList.remove('active');
         modal.hidden = true;
         document.body.style.overflow = '';

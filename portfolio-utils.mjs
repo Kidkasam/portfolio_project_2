@@ -39,24 +39,13 @@ export const PROJECT_DATA = {
         width: 1024,
         height: 463,
         tags: ['Laravel 12', 'PHP', 'React 18', 'PostGIS', 'Redis', 'Docker'],
-        description: 'Ethiopian dining and local business discovery app (Ma\'ed / ማዕድ) with GPS search, Mapbox maps, deals, and owner verification.',
-        architectureFlow: 'React 18 · Vite · Leaflet/Mapbox → Laravel 12 API (Sanctum, OAuth) → PostgreSQL/PostGIS + Redis → Docker Compose',
-        architectureNotes: [
-            'Modular Laravel backend separated into 5 domains: Discovery, Identity, Place, Review, and Social.',
-            'Docker Compose runs 4 services: db (postgres:16-alpine), redis (cache store & queue connection), backend, and frontend.',
-            'Python + Playwright crawler (scripts/scrape_places.py) feeds backend/database/data/scraped_places.json into artisan import.'
-        ],
-        ownershipRole: 'Core Contributor (83 of latest 100 commits in eyyuf/local_BIZ_discovery)',
+        description: "Local dining discovery app (Ma'ed / ማዕድ) with GPS search, Mapbox, and deals.",
+        ownershipRole: 'Core Contributor (83 / 100 latest commits)',
         ownershipItems: [
-            'Optimized places:import-scraped with batch upserts and bulk PostGIS spatial updates.',
-            'Configured Dockerfile dynamic port binding, trusted proxies, ext-pdo_pgsql, and writable storage/cache for Render.',
-            'Added Vercel SPA rewrite rules and wired VITE_API_URL for Google OAuth redirects.',
-            'Integrated Resend transactional email delivery, hardened password reset, and authored project README documentation.'
-        ],
-        specs: [
-            { label: 'Role', value: 'Core Full-Stack Contributor' },
-            { label: 'Modules', value: 'Discovery, Identity, Place, Review, Social' },
-            { label: 'Infra', value: 'PostgreSQL/PostGIS · Redis Cache/Queues · Docker · Render · Vercel' }
+            'Batch upserts and bulk PostGIS imports.',
+            'Docker, dynamic port, and Render config.',
+            'Vercel SPA rewrites and Google OAuth API URL.',
+            'Resend email, password reset, README.'
         ],
         live: 'https://maed-plum.vercel.app/',
         repo: 'https://github.com/eyyuf/local_BIZ_discovery'
@@ -70,24 +59,13 @@ export const PROJECT_DATA = {
         width: 1024,
         height: 460,
         tags: ['Laravel', 'PHP', 'React', 'PostgreSQL', 'Sanctum'],
-        description: 'Multi-hotel booking platform (ADAR Hotels) for Super Admin, Manager, Receptionist, and Guest roles.',
-        architectureFlow: 'React Frontend → Laravel API (Sanctum RBAC) → PostgreSQL Transactions & Row-Level Locking → Chapa Test Checkout',
-        architectureNotes: [
-            'Room-type inventory model backed by database transactions and row-level locking to guard against overbooking.',
-            'Role-based access across 4 user tiers: Super Admin, Hotel Manager, Receptionist, and Guest.',
-            'Chapa test-mode payment flow: pending payment creation → hosted checkout init → /verify/{tx_ref} ETB & amount check.'
-        ],
-        ownershipRole: 'Backend Contributor — Team Project (10 of latest 100 commits in eyyuf/hotel_reservation)',
+        description: 'Multi-hotel booking app (ADAR Hotels) with 4 user roles.',
+        ownershipRole: 'Backend Contributor (10 / 100 latest commits)',
         ownershipItems: [
-            'Enforced hotel active status and room capacity validation in guest reservation creation.',
-            'Aligned guest reservation controller with model layer across store, show, and cancellation flows.',
-            'Implemented reservation index endpoint with user account isolation.',
-            'Fixed Super Admin hotel/manager endpoints, response handling, and required hotel email validation.'
-        ],
-        specs: [
-            { label: 'Role', value: 'Backend Contributor (Team Project)' },
-            { label: 'Auth', value: 'Laravel Sanctum · 4-Role Access Control' },
-            { label: 'Stack', value: 'Laravel · PHP · PostgreSQL · React' }
+            'Active-hotel and room-capacity checks.',
+            'Guest store, show, and cancel flows.',
+            'User-scoped reservation index.',
+            'Super Admin endpoint and email validation fixes.'
         ],
         live: 'https://adar-hotels.vercel.app/reservation',
         repo: 'https://github.com/eyyuf/hotel_reservation'
@@ -101,23 +79,12 @@ export const PROJECT_DATA = {
         width: 1280,
         height: 581,
         tags: ['Django 6.1', 'DRF', 'React 18', 'PostgreSQL', 'JWT', 'Cloudinary'],
-        description: 'Trade journal and analytics app (React + Django) for execution logging, risk checks, and win rates.',
-        architectureFlow: 'React 18 · Vite · Recharts → Django 6.1 REST API (SimpleJWT) → PostgreSQL + Cloudinary',
-        architectureNotes: [
-            '6 Django models: Strategy, TradingAccount, Trade, UserProfile, EmailVerification, and PasswordResetToken (hashed token + 6-digit OTP).',
-            'DRF router resources (/trades/, /strategies/, /accounts/) plus /overview/, /statistics/, /accounts-summary/, /analytics/equity-curve/, /analytics/calendar/, /analytics/risk-status/, and /user/export/.',
-            'Uses prefetch_related strategies to avoid N+1 queries and Cloudinary for trade analysis screenshot persistence.'
-        ],
-        ownershipRole: 'Sole Full-Stack Author (Kidkasam/edgeforge)',
+        description: 'Trade journal and analytics app (React + Django).',
+        ownershipRole: 'Sole Author (Kidkasam/edgeforge)',
         ownershipItems: [
-            'Designed the Django backend architecture, PnL/pip calculation service (trades/services/pnl.py), selectors, and filters.',
-            'Built full authentication lifecycle: register, login, logout, email verification, OTP password reset, JWT obtain/refresh.',
-            'Engineered the React 18 + Recharts analytics dashboard and deployed frontend (Vercel) + backend (Render).'
-        ],
-        specs: [
-            { label: 'Role', value: 'Sole Full-Stack Engineer' },
-            { label: 'Models', value: 'Strategy, Trade, TradingAccount, UserProfile, EmailVerification, PasswordResetToken' },
-            { label: 'Nodes', value: 'edgeforge-nu.vercel.app · edgeforge-ct0r.onrender.com' }
+            'Django API, PnL/pip service, selectors, filters.',
+            'Auth: JWT, email verify, 6-digit OTP reset.',
+            'React + Recharts UI deployed on Vercel / Render.'
         ],
         live: 'https://edgeforge-nu.vercel.app/',
         repo: 'https://github.com/Kidkasam/edgeforge'
@@ -131,23 +98,12 @@ export const PROJECT_DATA = {
         width: 1280,
         height: 583,
         tags: ['Django', 'DRF', 'SimpleJWT', 'React 19', 'Stripe', 'SQLite'],
-        description: 'Menswear e-commerce app with a 4-app Django REST API and React 19 storefront. Source only.',
-        architectureFlow: 'React 19 · Vite · Framer Motion → Django REST API (SimpleJWT + OTP) → Stripe Checkout → SQLite / PostgreSQL-ready',
-        architectureNotes: [
-            '4 Django domain apps inside ecommerce_backend: users (auth & OTP), products (catalog/inventory), cart, and orders.',
-            'Backend integrates Stripe checkout via environment-configured STRIPE_SECRET_KEY with CORS and Pillow media handling.',
-            'React 19 frontend uses Axios, Framer Motion, React Icons / Lucide, and React Hot Toast for responsive shopping flows.'
-        ],
-        ownershipRole: 'Sole Full-Stack Author (Kidkasam/ecommerce)',
+        description: 'Menswear store (Django REST + React 19). Source only.',
+        ownershipRole: 'Sole Author (Kidkasam/ecommerce)',
         ownershipItems: [
-            'Structured product catalog, category filtering, inventory tracking, cart state, and order checkout backend apps.',
-            'Implemented JWT authentication, registration, and OTP verification using djangorestframework-simplejwt.',
-            'Integrated Stripe payment processing and built the responsive React 19 storefront UI.'
-        ],
-        specs: [
-            { label: 'Role', value: 'Sole Full-Stack Engineer' },
-            { label: 'Apps', value: 'users · products · cart · orders (ecommerce_backend)' },
-            { label: 'Status', value: 'Source Only — Public Demo Not Yet Deployed' }
+            'Catalog, inventory, cart, and order apps.',
+            'SimpleJWT auth and OTP verification.',
+            'Stripe integration and React 19 UI.'
         ],
         live: '',
         repo: 'https://github.com/Kidkasam/ecommerce'

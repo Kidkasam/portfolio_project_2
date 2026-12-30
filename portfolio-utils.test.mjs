@@ -22,10 +22,8 @@ test('all projects have verified fields, existing WebP assets, and no bracket pl
         assert.ok(project.index && project.title && project.category, `Missing core fields on ${id}`);
         assert.ok(project.image.endsWith('.webp'), `${id} should use optimized WebP image`);
         assert.ok(fs.existsSync(path.join(__dirname, project.image)), `Missing asset ${project.image}`);
-        assert.ok(project.architectureFlow.length > 10, `${id} missing architectureFlow`);
-        assert.ok(project.architectureNotes.length >= 2, `${id} missing architectureNotes`);
+        assert.ok(project.ownershipRole, `${id} missing ownershipRole`);
         assert.ok(project.ownershipItems.length >= 2, `${id} missing ownershipItems`);
-        assert.ok(project.specs.length >= 3, `${id} missing specs`);
         assert.match(project.repo, /^https:\/\/github\.com\//, `${id} repo should be valid GitHub URL`);
         if (project.live) {
             assert.match(project.live, /^https:\/\//, `${id} live URL must use https`);
