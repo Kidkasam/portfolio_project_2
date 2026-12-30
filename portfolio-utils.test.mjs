@@ -65,7 +65,7 @@ test('classifyContactResponse distinguishes success, activation, and errors', ()
 });
 
 test('blender works reference existing preview images and downloadable .blend files', () => {
-    assert.equal(BLENDER_WORKS.length, 2);
+    assert.equal(BLENDER_WORKS.length, 3);
     for (const work of BLENDER_WORKS) {
         assert.ok(work.blendFile.endsWith('.blend'), `${work.id} should provide a .blend download`);
         assert.ok(fs.existsSync(path.join(__dirname, work.blendFile)), `Missing ${work.blendFile}`);

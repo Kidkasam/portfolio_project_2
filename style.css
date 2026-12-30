@@ -1749,6 +1749,13 @@ textarea:focus-visible,
     }
 }
 
+@media (min-width: 1180px) {
+    .blender-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
 .blender-card {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);

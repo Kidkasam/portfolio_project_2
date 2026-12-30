@@ -170,6 +170,27 @@ export const BLENDER_WORKS = [
                 alt: 'Looping Cycles walk-cycle GIF of Phil character'
             }
         ]
+    },
+    {
+        id: 'modeling-pack',
+        index: '03',
+        category: 'Clay Study Pack',
+        title: 'Hard-Surface Modeling Pack',
+        description: '7 curated props (headphones, trumpet, soda can, apple, keyboard, mouse, handheld) in studio clay.',
+        stats: ['7 props', '8.2k base verts', '15.7k base tris', 'Cycles'],
+        blendFile: 'assets/blender/modeling_pack.blend',
+        blendName: 'modeling_pack.blend',
+        blendSize: '332 KB',
+        views: [
+            {
+                id: 'render',
+                label: 'Clay Lineup',
+                src: 'assets/blender/modeling_pack_render.webp',
+                width: 1280,
+                height: 720,
+                alt: 'Studio clay lineup render of 7 curated Blender props'
+            }
+        ]
     }
 ];
 
